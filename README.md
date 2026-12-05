@@ -1,7 +1,5 @@
 # LogChimp
 
-[![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url]
-
 The LogChimp SDK for TypeScript provides typed access to the LogChimp REST APIs from Node.js and the browser.
 
 > [!TIP]
@@ -85,21 +83,8 @@ The map and the [API reference](api-reference.md) answer different questions, an
 
 ---
 
-## License
-
-This SDK is distributed under the [MIT License](LICENSE).
-
----
-
 ## Support
 
 Refer to the [API reference](api-reference.md) for detailed information on available operations with code samples.
 
 For further assistance, please contact support at support@logchimp.app.
-
----
-
-[license-url]: LICENSE
-[license-badge]: https://img.shields.io/badge/License-MIT-blue.svg
-[apimatic-url]: https://www.apimatic.io
-[apimatic-badge]: https://www.apimatic.io/hubfs/Built-with-APIMatic-badge.svg
