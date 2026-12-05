@@ -1,0 +1,29 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+/** Update board request body */
+export type UpdateBoardRequestBody = {
+  boardId?: string;
+  name?: string;
+  url?: string;
+  color?: string;
+  viewVoters?: boolean;
+  display?: boolean;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const updateBoardRequestBodySchema: Schema<UpdateBoardRequestBody> = s.object<UpdateBoardRequestBody>(
+  {
+    boardId: s.optional(s.string()),
+    name: s.optional(s.string()),
+    url: s.optional(s.string()),
+    color: s.optional(s.string()),
+    viewVoters: s.optional(s.boolean()),
+    display: s.optional(s.boolean()),
+    _keysMap: {
+      viewVoters: "view_voters",
+    },
+  },
+  { additionalProperties: s.json() },
+);
