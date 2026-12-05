@@ -1,0 +1,18 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type BoardIdMissingErrorCode = {
+  message: string;
+  code: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const boardIdMissingErrorCodeSchema: Schema<BoardIdMissingErrorCode> =
+  s.object<BoardIdMissingErrorCode>(
+    {
+      message: s.string(),
+      code: s.string(),
+    },
+    { additionalProperties: s.json() },
+  );
