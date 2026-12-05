@@ -1,92 +1,95 @@
-// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+import type { ApiError } from "./api-error.js";
+import type { HttpMethod } from "./api-request.js";
+import type { PayloadOf } from "./response-decoder.js";
 
-import { type Logchimp } from '../client';
-
-import { type PromiseOrValue } from '../internal/types';
-import { APIResponseProps, defaultParseResponse } from '../internal/parse';
+export type RequestOutcome<T, E extends ApiError> =
+  | { ok: true; status: number; headers: Headers; uri: string; data: T }
+  | { ok: false; status: number; headers: Headers; uri: string; error: E };
 
 /**
- * A subclass of `Promise` providing additional helper methods
- * for interacting with the SDK.
+ * The non-throwing view of a call, returned by {@link ApiPromise.asApiResult}.
+ *
+ * @remarks
+ * Narrow on `ok`. The success branch carries `value`. The failure branch is a plain object rather
+ * than the error instance, carrying its `status`, `headers`, `message` and `payload` plus the
+ * `method` and `uri` of the call, and `result.payload` narrows exactly as `err.payload` would.
  */
-export class APIPromise<T> extends Promise<T> {
-  private parsedPromise: Promise<T> | undefined;
-  #client: Logchimp;
+export type ApiResult<T, E extends ApiError> =
+  | { ok: true; status: number; headers: Headers; value: T }
+  | {
+      ok: false;
+      status: number;
+      headers: Headers;
+      message: string;
+      method: HttpMethod;
+      uri: string;
+      payload: PayloadOf<E>;
+    };
 
-  constructor(
-    client: Logchimp,
-    private responsePromise: Promise<APIResponseProps>,
-    private parseResponse: (
-      client: Logchimp,
-      props: APIResponseProps,
-    ) => PromiseOrValue<T> = defaultParseResponse,
-  ) {
-    super((resolve) => {
-      // this is maybe a bit weird but this has to be a no-op to not implicitly
-      // parse the response body; instead .then, .catch, .finally are overridden
-      // to parse the response
-      resolve(null as any);
+/**
+ * The promise every operation returns: resolves with `T`, rejects with `E` or a `CoreError`.
+ *
+ * @remarks
+ * It is a real `Promise`, so `await`, `.then` and `Promise.all` all work. Awaiting it throws `E` on
+ * an error status and a `CoreError` when no usable response was produced, so a complete `catch`
+ * needs both. A bug rejects as the raw error it threw, outside the family. Call
+ * {@link ApiPromise.asApiResult} for a non-throwing {@link ApiResult} instead.
+ *
+ * `.then`, `.catch` and `.finally` hand back a plain `Promise`, which has no `asApiResult` on it.
+ * Call that method on the value the operation returned.
+ *
+ * Nothing here suppresses an unhandled rejection. An abandoned call that fails is reported by the
+ * runtime: `unhandledRejection` on Node, which by default ends the process, and
+ * `unhandledrejection` in a browser.
+ */
+export class ApiPromise<T, E extends ApiError> extends Promise<T> {
+  readonly #outcome: Promise<RequestOutcome<T, E>>;
+
+  constructor(outcome: Promise<RequestOutcome<T, E>>) {
+    super((resolve, reject) => {
+      outcome.then((o) => (o.ok ? resolve(o.data) : reject(o.error)), reject);
     });
-    this.#client = client;
+    this.#outcome = outcome;
   }
 
-  _thenUnwrap<U>(transform: (data: T, props: APIResponseProps) => U): APIPromise<U> {
-    return new APIPromise(this.#client, this.responsePromise, async (client, props) =>
-      transform(await this.parseResponse(client, props), props),
-    );
+  static override get [Symbol.species](): PromiseConstructor {
+    return Promise;
   }
 
   /**
-   * Gets the raw `Response` instance instead of parsing the response
-   * data.
+   * Resolves to an {@link ApiResult} instead of throwing: an error status arrives as a value, not
+   * as a rejection.
    *
-   * If you want to parse the response body but still get the `Response`
-   * instance, you can use {@link withResponse()}.
+   * @remarks
+   * It is also the only way to read the HTTP status and response headers of a successful call. An
+   * error status is the only failure it turns into a value. A request value that would not encode,
+   * auth, a dropped connection, a timeout and a body that would not decode all still reject, and a
+   * caller abort rejects with the signal's own `reason`.
    *
-   * 👋 Getting the wrong TypeScript type for `Response`?
-   * Try setting `"moduleResolution": "NodeNext"` or add `"lib": ["DOM"]`
-   * to your `tsconfig.json`.
+   * Call it on the value the operation returned, in the same turn: marking this promise handled is
+   * its first act, so a call deferred past a turn leaves the rejection unhandled until it runs.
    */
-  asResponse(): Promise<Response> {
-    return this.responsePromise.then((p) => p.response);
+  async asApiResult(): Promise<ApiResult<T, E>> {
+    this.catch(() => {});
+    return toApiResult(await this.#outcome);
   }
+}
 
-  /**
-   * Gets the parsed response data and the raw `Response` instance.
-   *
-   * If you just want to get the raw `Response` instance without parsing it,
-   * you can use {@link asResponse()}.
-   *
-   * 👋 Getting the wrong TypeScript type for `Response`?
-   * Try setting `"moduleResolution": "NodeNext"` or add `"lib": ["DOM"]`
-   * to your `tsconfig.json`.
-   */
-  async withResponse(): Promise<{ data: T; response: Response }> {
-    const [data, response] = await Promise.all([this.parse(), this.asResponse()]);
-    return { data, response };
-  }
-
-  private parse(): Promise<T> {
-    if (!this.parsedPromise) {
-      this.parsedPromise = this.responsePromise.then((data) => this.parseResponse(this.#client, data));
-    }
-    return this.parsedPromise;
-  }
-
-  override then<TResult1 = T, TResult2 = never>(
-    onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null,
-    onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null,
-  ): Promise<TResult1 | TResult2> {
-    return this.parse().then(onfulfilled, onrejected);
-  }
-
-  override catch<TResult = never>(
-    onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null,
-  ): Promise<T | TResult> {
-    return this.parse().catch(onrejected);
-  }
-
-  override finally(onfinally?: (() => void) | undefined | null): Promise<T> {
-    return this.parse().finally(onfinally);
-  }
+export function toApiResult<T, E extends ApiError>(o: RequestOutcome<T, E>): ApiResult<T, E> {
+  return o.ok
+    ? {
+        ok: true,
+        value: o.data,
+        status: o.status,
+        headers: o.headers,
+      }
+    : {
+        ok: false,
+        status: o.error.status,
+        headers: o.error.headers,
+        message: o.error.message,
+        method: o.error.method,
+        uri: o.error.uri,
+        payload: o.error.payload,
+      };
 }
