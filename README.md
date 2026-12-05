@@ -29,12 +29,34 @@ npm install <path-to-sdk>
 
 Create one client and reuse it. Configure its behaviour through [ClientOptions](src/client-options.ts).
 
-```ts
-import { LogChimpClient } from "log-chimp";
+LogChimp currently does not support Client API tokens, please [share the feedback with your use-case](https://feedback.logchimp.app).
 
-const client = new LogChimpClient({
-  bearerAuth: "YOUR_BEARER_TOKEN",
-});
+As a workaround, you can use your account bearer token for authentication. 
+
+```ts
+import { LogChimpClient } from "@logchimp/sdk";
+
+function createClient(email: string, password: string): LogChimpClient {
+  // To make this safe for parallel calls, cache the login as a
+  // Promise<string> | undefined instead, so concurrent requests share one sign-in.
+  let token: string | undefined;
+
+  const client: LogChimpClient = new LogChimpClient({
+    bearerAuth: async () => {
+      if (token === undefined) {
+        const { user } = await client.auth2.userSignin({
+          body: { email, password },
+        });
+        token = user.authToken;
+      }
+      return token;
+    },
+  });
+
+  return client;
+}
+
+const client = createClient("email", "password");
 ```
 
 Nothing in `ClientOptions` is required — `new LogChimpClient()` compiles — and each option left out falls back to its default. This API declares one environment, so there is no environment to select and no host to state at the construction site.
@@ -44,11 +66,29 @@ Nothing in `ClientOptions` is required — `new LogChimpClient()` compiles — a
 The package ships both dialects from a single entry, so `require` works with full types. In a TypeScript CommonJS file use the `import ... = require(...)` form — a plain destructuring `require` runs fine but gives you `any`.
 
 ```ts
-import sdk = require("log-chimp");
+import sdk = require("@logchimp/sdk");
 
-const client = new sdk.LogChimpClient({
-  bearerAuth: "YOUR_BEARER_TOKEN",
-});
+function createClient(email: string, password: string): LogChimpClient {
+  // To make this safe for parallel calls, cache the login as a
+  // Promise<string> | undefined instead, so concurrent requests share one sign-in.
+  let token: string | undefined;
+
+  const client: LogChimpClient = new sdk.LogChimpClient({
+    bearerAuth: async () => {
+      if (token === undefined) {
+        const { user } = await client.auth2.userSignin({
+          body: { email, password },
+        });
+        token = user.authToken;
+      }
+      return token;
+    },
+  });
+
+  return client;
+}
+
+const client = createClient("email", "password");
 ```
 
 ---
