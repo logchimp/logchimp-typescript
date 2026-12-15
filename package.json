@@ -56,7 +56,7 @@
     "format": "oxfmt src",
     "format:check": "oxfmt --check src"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "devDependencies": {
     "@types/node": "^20.14.0",
     "oxfmt": "^0.61.0",
