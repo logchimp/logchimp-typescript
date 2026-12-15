@@ -1,0 +1,122 @@
+name: Publish SDK
+
+on:
+  push:
+    tags:
+      - v*
+
+permissions:
+  contents: read
+
+env:
+  node-version: 24
+  pnpm-version: 12
+  sdk_artifact_name: ts-sdk
+  sdk_artifact_path: .
+
+jobs:
+  get-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.get-version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: get-version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          expected_tag="v${version}"
+          if [[ "$GITHUB_REF_NAME" != "$expected_tag" ]]; then
+            echo "::error::Triggered tag '$GITHUB_REF_NAME' does not match package version tag '$expected_tag'."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v1
+        with:
+          version: ${{ env.pnpm-version }}
+          runtime: node@${{ env.node-version }}
+          cache: true
+
+      - name: Build SDK
+        run: pnpm build
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.sdk_artifact_name }}
+          path: |
+            dist/
+            src/
+            tsconfig.json
+            tsconfig.tshy.json
+            README.md
+            api-reference.md
+            sdk-map.md
+            map/
+            package.json
+          retention-days: 1
+
+  publish-npm:
+    name: "Publish SDK to npm registry"
+    needs:
+      - get-version
+      - build
+    permissions:
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download package artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.sdk_artifact_name }}
+          path: ${{ env.sdk_artifact_path }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.node-version }}
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.pnpm-version }}
+          run_install: true
+
+      - name: Publish to npm if version is new
+        run: |
+          if npm view "@logchimp/sdk@${{ needs.get-version.outputs.version }}" version --registry=https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "@logchimp/sdk@${{ needs.get-version.outputs.version }} is already published on npm; skipping."
+          else
+            npm stage publish . --registry=https://registry.npmjs.org --access public --tag alpha
+          fi
+
+  draft-release:
+    needs:
+      - get-version
+      - publish-npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create Draft Release
+        run: |
+          # Check if release already exists
+          if gh release view $VERSION >/dev/null 2>&1; then
+            echo "Release $VERSION already exists"
+            echo "Draft release URL: https://github.com/${{ github.repository }}/releases/tag/$VERSION"
+          else
+            echo "Creating new release $VERSION..."
+            gh release create $VERSION \
+              --title "$VERSION" \
+              --notes "Release notes here..." \
+              --draft
+          fi
+        env:
+          VERSION: v${{ needs.get-version.outputs.version }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
