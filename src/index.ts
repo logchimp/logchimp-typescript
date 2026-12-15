@@ -1,6 +1,27 @@
 export { LogchimpClient } from "./client.js";
 export type { ClientOptions } from "./client-options.js";
 
+/**
+ * Hand-written backwards-compatible facade (not generated). Keeps the v0.0.2 default import and
+ * method names working by forwarding to `LogchimpClient`.
+ */
+export { Logchimp as default, Logchimp } from "./legacy/index.js";
+export type { LegacyClientOptions } from "./legacy/types.js";
+export type {
+  APIError,
+  APIConnectionError,
+  APIConnectionTimeoutError,
+  APIUserAbortError,
+  NotFoundError,
+  ConflictError,
+  RateLimitError,
+  BadRequestError,
+  AuthenticationError,
+  InternalServerError,
+  PermissionDeniedError,
+  UnprocessableEntityError,
+} from "./legacy/error.js";
+
 export type { SecretProvider } from "./core/auth/credentials.js";
 
 export { Auth } from "./resources/auth.js";
