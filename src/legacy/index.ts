@@ -15,9 +15,10 @@
  */
 
 import { LogchimpClient } from "../client.js";
-import type { ApiError } from "../core/api-error.js";
+import { ApiError } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
+import { ConnectionError, TimeoutError } from "../core/errors.js";
 import type {
   AuthLoginParams,
   LegacyClientOptions,
@@ -31,8 +32,14 @@ import type {
   VoteAddParams,
   VoteRemoveParams,
 } from "./types.js";
+import {
+  APIError as LegacyAPIError,
+  APIConnectionError,
+  APIConnectionTimeoutError,
+} from "./error.js";
 
 export * from "./types.js";
+export * from "./error.js";
 
 /* -------------------------------------------------------------------------------------------------
  * Promise compatibility
@@ -44,29 +51,88 @@ export type LegacyPromise<T> = Promise<T> & {
 };
 
 /**
+ * Converts a new SDK error to a legacy error.
+ *
+ * This maintains backwards compatibility: code catching `BadRequestError` from the v0.0.2 SDK
+ * continues to work because we translate the new ApiError to the old error class hierarchy.
+ */
+function toLegacyError(error: unknown): never {
+  // Handle the new SDK's ApiError
+  if (error instanceof ApiError) {
+    const payload =
+      error.payload.kind === "undeclared"
+        ? undefined
+        : (error.payload.body as Record<string, unknown> | undefined);
+
+    throw LegacyAPIError.generate(error.status, payload, error.message, error.headers);
+  }
+
+  // Handle connection errors (no response received)
+  if (error instanceof ConnectionError) {
+    throw new APIConnectionError({ message: error.message, cause: error.cause as Error | undefined });
+  }
+
+  // Handle timeout errors
+  if (error instanceof TimeoutError) {
+    throw new APIConnectionTimeoutError({ message: error.message });
+  }
+
+  // Re-throw other errors as-is (e.g., ConfigurationError, EncodeError, etc.)
+  throw error;
+}
+
+/**
+ * Wraps a promise to catch new SDK errors and convert them to legacy errors.
+ */
+async function wrapLegacyError<T>(promise: Promise<T>): Promise<T> {
+  try {
+    return await promise;
+  } catch (error) {
+    return toLegacyError(error);
+  }
+}
+
+/**
  * Adds the old `.withResponse()` / `.asResponse()` helpers to a new `ApiPromise`.
  *
  * The new engine only exposes the parsed value plus the status and headers, so the `Response` here
  * is rebuilt from those. It is good enough for `response.status` / `response.headers`; it is not
  * the original streaming response.
+ *
+ * Errors are translated from the new ApiError hierarchy to the legacy error classes.
  */
 function withLegacyApi<T, E extends ApiError>(promise: ApiPromise<T, E>): LegacyPromise<T> {
-  const legacy = promise as unknown as LegacyPromise<T>;
+  const legacyPromise = wrapLegacyError(promise) as unknown as LegacyPromise<T>;
 
   const toResponse = async (): Promise<Response> => {
-    const result = await promise.asApiResult();
-    if (!result.ok) {
-      // Re-run the throwing path so the caller receives the real ApiError, not a rebuilt one.
-      await promise;
-      throw new Error("unreachable");
+    try {
+      const result = await promise.asApiResult();
+      if (!result.ok) {
+        // Convert the error result to a legacy error by constructing an ApiError
+        // and delegating to toLegacyError
+        const apiError = new ApiError({
+          method: result.method,
+          uri: result.uri,
+          status: result.status,
+          headers: result.headers,
+          payload: result.payload,
+        });
+        toLegacyError(apiError);
+      }
+      const body = result.value === undefined ? null : JSON.stringify(result.value);
+      return new Response(body, { status: result.status, headers: result.headers });
+    } catch (error) {
+      toLegacyError(error);
     }
-    const body = result.value === undefined ? null : JSON.stringify(result.value);
-    return new Response(body, { status: result.status, headers: result.headers });
   };
 
-  legacy.asResponse = toResponse;
-  legacy.withResponse = async () => ({ data: await promise, response: await toResponse() });
-  return legacy;
+  legacyPromise.asResponse = async () => wrapLegacyError(toResponse());
+  legacyPromise.withResponse = async () => {
+    const [data, response] = await wrapLegacyError(Promise.all([promise, toResponse()]));
+    return { data, response };
+  };
+
+  return legacyPromise;
 }
 
 /* -------------------------------------------------------------------------------------------------
