@@ -4,7 +4,7 @@
 
 Accessor: `client.customers` · Source: `src/resources/customers.ts` · 1 operation · Request and error types: namespace `Customers`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `log-chimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `logchimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### getCustomerById
 
@@ -13,7 +13,7 @@ Accessor: `client.customers` · Source: `src/resources/customers.ts` · 1 operat
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `GetCustomerByIdResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Customers.GetCustomerByIdError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Customers.GetCustomerByIdError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"customersResponse"` [401] `CustomersResponse` · `"customersResponseGetCustomerById"` [403] `CustomersResponseGetCustomerById` · `"userNotFoundErrorCode"` [404] `UserNotFoundErrorCode` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Customers.GetCustomerByIdRequest` (1):

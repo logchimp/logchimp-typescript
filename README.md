@@ -34,14 +34,14 @@ LogChimp currently does not support Client API tokens, please [share the feedbac
 As a workaround, you can use your account bearer token for authentication. 
 
 ```ts
-import { LogChimpClient } from "@logchimp/sdk";
+import { LogchimpClient } from "@logchimp/sdk";
 
-function createClient(email: string, password: string): LogChimpClient {
+function createClient(email: string, password: string): LogchimpClient {
   // To make this safe for parallel calls, cache the login as a
   // Promise<string> | undefined instead, so concurrent requests share one sign-in.
   let token: string | undefined;
 
-  const client: LogChimpClient = new LogChimpClient({
+  const client: LogChimpClient = new LogchimpClient({
     bearerAuth: async () => {
       if (token === undefined) {
         const { user } = await client.auth2.userSignin({
@@ -59,7 +59,7 @@ function createClient(email: string, password: string): LogChimpClient {
 const client = createClient("email", "password");
 ```
 
-Nothing in `ClientOptions` is required — `new LogChimpClient()` compiles — and each option left out falls back to its default. This API declares one environment, so there is no environment to select and no host to state at the construction site.
+Nothing in `ClientOptions` is required — `new LogchimpClient()` compiles — and each option left out falls back to its default. This API declares one environment, so there is no environment to select and no host to state at the construction site.
 
 ### From CommonJS
 
@@ -68,12 +68,12 @@ The package ships both dialects from a single entry, so `require` works with ful
 ```ts
 import sdk = require("@logchimp/sdk");
 
-function createClient(email: string, password: string): LogChimpClient {
+function createClient(email: string, password: string): sdk.LogchimpClient {
   // To make this safe for parallel calls, cache the login as a
   // Promise<string> | undefined instead, so concurrent requests share one sign-in.
   let token: string | undefined;
 
-  const client: LogChimpClient = new sdk.LogChimpClient({
+  const client: LogChimpClient = new sdk.LogchimpClient({
     bearerAuth: async () => {
       if (token === undefined) {
         const { user } = await client.auth2.userSignin({
@@ -118,7 +118,7 @@ The map and the [API reference](api-reference.md) answer different questions, an
 
 | Use | For |
 | --- | --- |
-| **[`sdk-map.md`](sdk-map.md) + [`map/operations/`](map/operations/client.md)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **60 operations**), its exact signature, which credential it sends, which channel every request field travels on, which error type it rejects with and how to read it, and the file behind any type. This is the index to consume the SDK from, and the one to reach for first. |
+| **[`sdk-map.md`](sdk-map.md) + [`map/operations/`](map/operations/client.md)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **37 operations**), its exact signature, which credential it sends, which channel every request field travels on, which error type it rejects with and how to read it, and the file behind any type. This is the index to consume the SDK from, and the one to reach for first. |
 | **[`api-reference.md`](api-reference.md)** | Usage guidance for a single operation once you know which one you want — a code sample for each of the two call forms (awaiting it, and the non-throwing `.asApiResult()`), per-parameter descriptions, and the success and error types it resolves or rejects with. |
 
 ---

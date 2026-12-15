@@ -9,7 +9,7 @@ type SdkClientOptions = ServerOptions & {
    * JWT Bearer token authentication
    *
    * @remarks
-   * Unset, it is read from `LOG_CHIMP_BEARER_AUTH`.
+   * Unset, it is read from `LOGCHIMP_BEARER_AUTH`.
    */
   readonly bearerAuth?: SecretProvider | undefined;
 };

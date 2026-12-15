@@ -11,10 +11,6 @@ import {
   type AuthMeResponseBody,
 } from "../models/auth-me-response-body.js";
 import {
-  checkUserDashboardAccessResponseBodySchema,
-  type CheckUserDashboardAccessResponseBody,
-} from "../models/check-user-dashboard-access-response-body.js";
-import {
   getUserProfileResponseBodyInternalSchema,
   type GetUserProfileResponseBody,
 } from "../models/get-user-profile-response-body.js";
@@ -27,26 +23,10 @@ import {
   type InvalidAuthHeaderErrorCode,
 } from "../models/invalid-auth-header-error-code.js";
 import {
-  mePermissionsResponseBodySchema,
-  type MePermissionsResponseBody,
-} from "../models/me-permissions-response-body.js";
-import {
   authMeResponseGetAuthUserInfoSchema,
   type AuthMeResponseGetAuthUserInfo,
 } from "../models/unions/auth-me-response-get-auth-user-info.js";
 import { authMeResponseSchema, type AuthMeResponse } from "../models/unions/auth-me-response.js";
-import {
-  usersDashboardResponseSchema,
-  type UsersDashboardResponse,
-} from "../models/unions/users-dashboard-response.js";
-import {
-  usersPermissionsResponseGetUserPermissionsSchema,
-  type UsersPermissionsResponseGetUserPermissions,
-} from "../models/unions/users-permissions-response-get-user-permissions.js";
-import {
-  usersPermissionsResponseSchema,
-  type UsersPermissionsResponse,
-} from "../models/unions/users-permissions-response.js";
 import {
   usersProfileResponseGetUserProfileSchema,
   type UsersProfileResponseGetUserProfile,
@@ -94,7 +74,7 @@ export class MeApi {
    * @throws {@link MeApi.GetAuthUserInfoError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -118,78 +98,6 @@ export class MeApi {
   }
 
   /**
-   * Get authenticated dashboard access
-   *
-   * @remarks
-   * Get authenticated dashboard access
-   *
-   * @returns OK
-   *
-   * @throws {@link MeApi.GetDashboardAccessError} when the API answers with an error status —
-   * narrow on `err.payload.kind`
-   *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
-   * timeout, a body that would not decode, a value that would not encode, or a credential that
-   * could not be obtained
-   */
-  getDashboardAccess(
-    options?: RequestOptions,
-  ): ApiPromise<CheckUserDashboardAccessResponseBody, MeApi.GetDashboardAccessError> {
-    return this.#rawClient.execute(
-      {
-        method: "GET",
-        urlTemplate: this.#servers.default("/users/dashboard"),
-        auth: this.#auth.bearerAuth,
-        pathParams: [],
-        query: [],
-        headers: [],
-        body: { kind: "empty" },
-      },
-      {
-        success: { kind: "json", schema: checkUserDashboardAccessResponseBodySchema },
-        errorFactory: MeApi.GetDashboardAccessError,
-      },
-      options,
-    );
-  }
-
-  /**
-   * Get authenticated user permissions
-   *
-   * @remarks
-   * Get authenticated user permissions
-   *
-   * @returns OK
-   *
-   * @throws {@link MeApi.GetUserPermissionsError} when the API answers with an error status —
-   * narrow on `err.payload.kind`
-   *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
-   * timeout, a body that would not decode, a value that would not encode, or a credential that
-   * could not be obtained
-   */
-  getUserPermissions(
-    options?: RequestOptions,
-  ): ApiPromise<MePermissionsResponseBody, MeApi.GetUserPermissionsError> {
-    return this.#rawClient.execute(
-      {
-        method: "GET",
-        urlTemplate: this.#servers.default("/users/permissions"),
-        auth: this.#auth.bearerAuth,
-        pathParams: [],
-        query: [],
-        headers: [],
-        body: { kind: "empty" },
-      },
-      {
-        success: { kind: "json", schema: mePermissionsResponseBodySchema },
-        errorFactory: MeApi.GetUserPermissionsError,
-      },
-      options,
-    );
-  }
-
-  /**
    * Get authenticated user profile
    *
    * @remarks
@@ -200,7 +108,7 @@ export class MeApi {
    * @throws {@link MeApi.GetUserProfileError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -236,7 +144,7 @@ export class MeApi {
    * @throws {@link MeApi.UpdateUserProfileError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -288,82 +196,6 @@ export namespace MeApi {
         on: 403,
         kind: "authMeResponseGetAuthUserInfo",
         decode: { kind: "json", schema: authMeResponseGetAuthUserInfoSchema },
-      },
-      {
-        on: 404,
-        kind: "userNotFoundErrorCode",
-        decode: { kind: "json", schema: userNotFoundErrorCodeSchema },
-      },
-      {
-        on: 500,
-        kind: "internalServerErrorCode",
-        decode: { kind: "json", schema: internalServerErrorCodeSchema },
-      },
-    ];
-  }
-
-  export class GetDashboardAccessError extends ApiError {
-    declare readonly payload:
-      | Declared<"invalidAuthHeaderErrorCode", InvalidAuthHeaderErrorCode>
-      | Declared<"usersDashboardResponse", UsersDashboardResponse>
-      | Declared<"usersDashboardResponse2", UsersDashboardResponse>
-      | Declared<"userNotFoundErrorCode", UserNotFoundErrorCode>
-      | Declared<"internalServerErrorCode", InternalServerErrorCode>
-      | Undeclared;
-
-    static readonly errors: ErrorDecoders<GetDashboardAccessError> = [
-      {
-        on: 400,
-        kind: "invalidAuthHeaderErrorCode",
-        decode: { kind: "json", schema: invalidAuthHeaderErrorCodeSchema },
-      },
-      {
-        on: 401,
-        kind: "usersDashboardResponse",
-        decode: { kind: "json", schema: usersDashboardResponseSchema },
-      },
-      {
-        on: 403,
-        kind: "usersDashboardResponse2",
-        decode: { kind: "json", schema: usersDashboardResponseSchema },
-      },
-      {
-        on: 404,
-        kind: "userNotFoundErrorCode",
-        decode: { kind: "json", schema: userNotFoundErrorCodeSchema },
-      },
-      {
-        on: 500,
-        kind: "internalServerErrorCode",
-        decode: { kind: "json", schema: internalServerErrorCodeSchema },
-      },
-    ];
-  }
-
-  export class GetUserPermissionsError extends ApiError {
-    declare readonly payload:
-      | Declared<"invalidAuthHeaderErrorCode", InvalidAuthHeaderErrorCode>
-      | Declared<"usersPermissionsResponse", UsersPermissionsResponse>
-      | Declared<"usersPermissionsResponseGetUserPermissions", UsersPermissionsResponseGetUserPermissions>
-      | Declared<"userNotFoundErrorCode", UserNotFoundErrorCode>
-      | Declared<"internalServerErrorCode", InternalServerErrorCode>
-      | Undeclared;
-
-    static readonly errors: ErrorDecoders<GetUserPermissionsError> = [
-      {
-        on: 400,
-        kind: "invalidAuthHeaderErrorCode",
-        decode: { kind: "json", schema: invalidAuthHeaderErrorCodeSchema },
-      },
-      {
-        on: 401,
-        kind: "usersPermissionsResponse",
-        decode: { kind: "json", schema: usersPermissionsResponseSchema },
-      },
-      {
-        on: 403,
-        kind: "usersPermissionsResponseGetUserPermissions",
-        decode: { kind: "json", schema: usersPermissionsResponseGetUserPermissionsSchema },
       },
       {
         on: 404,

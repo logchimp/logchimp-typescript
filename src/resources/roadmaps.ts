@@ -49,10 +49,6 @@ import {
   type SearchRoadmapResponseBody,
 } from "../models/search-roadmap-response-body.js";
 import {
-  sortRoadmapRequestBodySchema,
-  type SortRoadmapRequestBody,
-} from "../models/sort-roadmap-request-body.js";
-import {
   roadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCodeSchema,
   type RoadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCode,
 } from "../models/unions/roadmaps-response-create-roadmap-one-of-of-internal-server-error-code-or-license-guard-error-code.js";
@@ -65,18 +61,6 @@ import {
   type RoadmapsResponseCreateRoadmap,
 } from "../models/unions/roadmaps-response-create-roadmap.js";
 import { roadmapsResponseSchema, type RoadmapsResponse } from "../models/unions/roadmaps-response.js";
-import {
-  roadmapsSortResponseSortRoadmapOneOfSchema,
-  type RoadmapsSortResponseSortRoadmapOneOf,
-} from "../models/unions/roadmaps-sort-response-sort-roadmap-one-of.js";
-import {
-  roadmapsSortResponseSortRoadmapSchema,
-  type RoadmapsSortResponseSortRoadmap,
-} from "../models/unions/roadmaps-sort-response-sort-roadmap.js";
-import {
-  roadmapsSortResponseSchema,
-  type RoadmapsSortResponse,
-} from "../models/unions/roadmaps-sort-response.js";
 import {
   updateRoadmapRequestBodySchema,
   type UpdateRoadmapRequestBody,
@@ -116,7 +100,7 @@ export class Roadmaps {
    * @throws {@link Roadmaps.CreateRoadmapError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -157,7 +141,7 @@ export class Roadmaps {
    * @throws {@link Roadmaps.DeleteRoadmapError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -198,7 +182,7 @@ export class Roadmaps {
    * @throws {@link Roadmaps.FilterRoadmapsError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -243,7 +227,7 @@ export class Roadmaps {
    * @throws {@link Roadmaps.GetRoadmapByUrlError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -280,7 +264,7 @@ export class Roadmaps {
    * @throws {@link Roadmaps.SearchRoadmapsError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -307,47 +291,6 @@ export class Roadmaps {
   }
 
   /**
-   * Sort roadmap
-   *
-   * @remarks
-   * Sort roadmap by changing the order in which they display on the LogChimp site.
-   *
-   * @returns Accepted
-   *
-   * @throws {@link Roadmaps.SortRoadmapError} when the API answers with an error status — narrow on
-   * `err.payload.kind`
-   *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
-   * timeout, a body that would not decode, a value that would not encode, or a credential that
-   * could not be obtained
-   */
-  sortRoadmap(
-    request: Roadmaps.SortRoadmapRequest = {},
-    options?: RequestOptions,
-  ): ApiPromise<undefined, Roadmaps.SortRoadmapError> {
-    return this.#rawClient.execute(
-      {
-        method: "POST",
-        urlTemplate: this.#servers.default("/roadmaps/sort"),
-        auth: this.#auth.bearerAuth,
-        pathParams: [],
-        query: [],
-        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: {
-          kind: "json",
-          value: request.body,
-          schema: s.optional(s.lazy(() => sortRoadmapRequestBodySchema)),
-        },
-      },
-      {
-        success: { kind: "empty" },
-        errorFactory: Roadmaps.SortRoadmapError,
-      },
-      options,
-    );
-  }
-
-  /**
    * Update roadmap
    *
    * @remarks
@@ -358,7 +301,7 @@ export class Roadmaps {
    * @throws {@link Roadmaps.UpdateRoadmapError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -576,44 +519,6 @@ export namespace Roadmaps {
         on: 500,
         kind: "internalServerErrorCode",
         decode: { kind: "json", schema: internalServerErrorCodeSchema },
-      },
-    ];
-  }
-
-  export type SortRoadmapRequest = {
-    body?: SortRoadmapRequestBody;
-  };
-
-  export class SortRoadmapError extends ApiError {
-    declare readonly payload:
-      | Declared<"invalidAuthHeaderErrorCode", InvalidAuthHeaderErrorCode>
-      | Declared<"roadmapsSortResponse", RoadmapsSortResponse>
-      | Declared<"roadmapsSortResponseSortRoadmap", RoadmapsSortResponseSortRoadmap>
-      | Declared<"userNotFoundErrorCode", UserNotFoundErrorCode>
-      | Declared<"roadmapsSortResponseSortRoadmapOneOf", RoadmapsSortResponseSortRoadmapOneOf>
-      | Undeclared;
-
-    static readonly errors: ErrorDecoders<SortRoadmapError> = [
-      {
-        on: 400,
-        kind: "invalidAuthHeaderErrorCode",
-        decode: { kind: "json", schema: invalidAuthHeaderErrorCodeSchema },
-      },
-      { on: 401, kind: "roadmapsSortResponse", decode: { kind: "json", schema: roadmapsSortResponseSchema } },
-      {
-        on: 403,
-        kind: "roadmapsSortResponseSortRoadmap",
-        decode: { kind: "json", schema: roadmapsSortResponseSortRoadmapSchema },
-      },
-      {
-        on: 404,
-        kind: "userNotFoundErrorCode",
-        decode: { kind: "json", schema: userNotFoundErrorCodeSchema },
-      },
-      {
-        on: 500,
-        kind: "roadmapsSortResponseSortRoadmapOneOf",
-        decode: { kind: "json", schema: roadmapsSortResponseSortRoadmapOneOfSchema },
       },
     ];
   }

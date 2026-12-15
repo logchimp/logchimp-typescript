@@ -4,7 +4,7 @@
 
 Accessor: `client.boards` · Source: `src/resources/boards.ts` · 8 operations · Request and error types: namespace `Boards`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `log-chimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `logchimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### checkBoardName
 
@@ -15,7 +15,7 @@ Accessor: `client.boards` · Source: `src/resources/boards.ts` · 8 operations �
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `CheckBoardSlugResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Boards.CheckBoardNameError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Boards.CheckBoardNameError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"boardsCheckNameResponse"` [400] `BoardsCheckNameResponse` · `"boardsCheckNameResponseCheckBoardName"` [401] `BoardsCheckNameResponseCheckBoardName` · `"boardsCheckNameResponseCheckBoardNameOneOf"` [403] `BoardsCheckNameResponseCheckBoardNameOneOf` · `"boardsCheckNameResponse2"` [500] `BoardsCheckNameResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Boards.CheckBoardNameRequest` (1):
@@ -40,7 +40,7 @@ Accessor: `client.boards` · Source: `src/resources/boards.ts` · 8 operations �
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `CheckBoardSlugResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Boards.CheckBoardSlugError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Boards.CheckBoardSlugError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"boardsCheckSlugResponse"` [400] `BoardsCheckSlugResponse` · `"boardsCheckSlugResponseCheckBoardSlug"` [401] `BoardsCheckSlugResponseCheckBoardSlug` · `"boardsCheckSlugResponseCheckBoardSlugOneOf"` [403] `BoardsCheckSlugResponseCheckBoardSlugOneOf` · `"userNotFoundErrorCode"` [404] `UserNotFoundErrorCode` · `"boardsCheckSlugResponse2"` [500] `BoardsCheckSlugResponse` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Boards.CheckBoardSlugRequest` (1):
@@ -66,7 +66,7 @@ Accessor: `client.boards` · Source: `src/resources/boards.ts` · 8 operations �
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `CreateBoardResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Boards.CreateBoardError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Boards.CreateBoardError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"boardsResponse"` [401] `BoardsResponse` · `"boardsResponseFilterPublicBoards"` [403] `BoardsResponseFilterPublicBoards` · `"userNotFoundErrorCode"` [404] `UserNotFoundErrorCode` · `"boardsResponseFilterPublicBoardsOneOf"` [500] `BoardsResponseFilterPublicBoardsOneOf` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Boards.CreateBoardRequest` (1):
@@ -93,7 +93,7 @@ Accessor: `client.boards` · Source: `src/resources/boards.ts` · 8 operations �
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Boards.DeleteBoardError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Boards.DeleteBoardError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"boardsResponse"` [401] `BoardsResponse` · `"boardsResponseDeleteBoard"` [403] `BoardsResponseDeleteBoard` · `"boardsResponse2"` [404] `BoardsResponse` · `"boardsResponseFilterPublicBoardsOneOf"` [500] `BoardsResponseFilterPublicBoardsOneOf` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Boards.DeleteBoardRequest` (1):
@@ -117,7 +117,7 @@ Accessor: `client.boards` · Source: `src/resources/boards.ts` · 8 operations �
 - **Auth**: `bearerAuth` or anonymous — sent when it is configured, otherwise nothing
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `FilterBoardResponseBodyFilterPublicBoards`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Boards.FilterPublicBoardsError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Boards.FilterPublicBoardsError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"boardsResponse"` [401] `BoardsResponse` · `"boardsResponseFilterPublicBoards"` [403] `BoardsResponseFilterPublicBoards` · `"boardsResponseFilterPublicBoardsOneOf"` [500] `BoardsResponseFilterPublicBoardsOneOf` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Boards.FilterPublicBoardsRequest` (5):
@@ -146,7 +146,7 @@ Accessor: `client.boards` · Source: `src/resources/boards.ts` · 8 operations �
 - **Auth**: `bearerAuth` or anonymous — sent when it is configured, otherwise nothing
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `GetBoardByUrlResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Boards.GetBoardByUrlError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Boards.GetBoardByUrlError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"boardsResponseGetBoardByUrl"` [403] `BoardsResponseGetBoardByUrl` · `"boardsResponseFilterPublicBoardsOneOf"` [404] `BoardsResponseFilterPublicBoardsOneOf` · `"boardsResponseFilterPublicBoardsOneOf2"` [500] `BoardsResponseFilterPublicBoardsOneOf` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Boards.GetBoardByUrlRequest` (1):
@@ -168,7 +168,7 @@ Accessor: `client.boards` · Source: `src/resources/boards.ts` · 8 operations �
 - **Auth**: `bearerAuth` or anonymous — sent when it is configured, otherwise nothing
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `GetBoardsResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Boards.ListBoardsError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Boards.ListBoardsError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"boardsGetResponse"` [403] `BoardsGetResponse` · `"boardsGetResponseListBoards"` [500] `BoardsGetResponseListBoards` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Boards.ListBoardsRequest` (3):
@@ -194,7 +194,7 @@ Accessor: `client.boards` · Source: `src/resources/boards.ts` · 8 operations �
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `UpdateBoardResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Boards.UpdateBoardError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Boards.UpdateBoardError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"boardsResponse"` [401] `BoardsResponse` · `"boardsResponseFilterPublicBoards"` [403] `BoardsResponseFilterPublicBoards` · `"boardsResponse2"` [404] `BoardsResponse` · `"boardsResponseFilterPublicBoardsOneOf"` [500] `BoardsResponseFilterPublicBoardsOneOf` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Boards.UpdateBoardRequest` (1):

@@ -2,9 +2,9 @@
 
 # Roadmaps — operations
 
-Accessor: `client.roadmaps` · Source: `src/resources/roadmaps.ts` · 7 operations · Request and error types: namespace `Roadmaps`
+Accessor: `client.roadmaps` · Source: `src/resources/roadmaps.ts` · 6 operations · Request and error types: namespace `Roadmaps`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `log-chimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `logchimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### createRoadmap
 
@@ -14,7 +14,7 @@ Accessor: `client.roadmaps` · Source: `src/resources/roadmaps.ts` · 7 operatio
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `CreateRoadmapResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Roadmaps.CreateRoadmapError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Roadmaps.CreateRoadmapError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"roadmapsResponseCreateRoadmap"` [401] `RoadmapsResponseCreateRoadmap` · `"roadmapsResponseCreateRoadmapOneOf"` [403] `RoadmapsResponseCreateRoadmapOneOf` · `"userNotFoundErrorCode"` [404] `UserNotFoundErrorCode` · `"roadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCode"` [500] `RoadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Roadmaps.CreateRoadmapRequest` (1):
@@ -41,7 +41,7 @@ Accessor: `client.roadmaps` · Source: `src/resources/roadmaps.ts` · 7 operatio
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Roadmaps.DeleteRoadmapError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Roadmaps.DeleteRoadmapError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"roadmapsResponseCreateRoadmap"` [401] `RoadmapsResponseCreateRoadmap` · `"roadmapsResponseCreateRoadmapOneOf"` [403] `RoadmapsResponseCreateRoadmapOneOf` · `"userNotFoundErrorCode"` [404] `UserNotFoundErrorCode` · `"roadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCode"` [500] `RoadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Roadmaps.DeleteRoadmapRequest` (1):
@@ -66,7 +66,7 @@ Accessor: `client.roadmaps` · Source: `src/resources/roadmaps.ts` · 7 operatio
 - **Auth**: `bearerAuth` or anonymous — sent when it is configured, otherwise nothing
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `GetFilterRoadmapsResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Roadmaps.FilterRoadmapsError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Roadmaps.FilterRoadmapsError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"roadmaps400ErrorFilterRoadmaps"` [400] `Roadmaps400ErrorFilterRoadmaps` · `"roadmapsResponse"` [403] `RoadmapsResponse` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Roadmaps.FilterRoadmapsRequest` (3):
@@ -92,7 +92,7 @@ Accessor: `client.roadmaps` · Source: `src/resources/roadmaps.ts` · 7 operatio
 - **Auth**: none — public; no credential is sent
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `GetRoadmapByUrlResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Roadmaps.GetRoadmapByUrlError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Roadmaps.GetRoadmapByUrlError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"roadmapsResponse"` [403] `RoadmapsResponse` · `"roadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCode"` [404] `RoadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCode` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Roadmaps.GetRoadmapByUrlRequest` (1):
@@ -115,7 +115,7 @@ Accessor: `client.roadmaps` · Source: `src/resources/roadmaps.ts` · 7 operatio
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `SearchRoadmapResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Roadmaps.SearchRoadmapsError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Roadmaps.SearchRoadmapsError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"notEnoughPermissionErrorCode"` [403] `NotEnoughPermissionErrorCode` · `"userNotFoundErrorCode"` [404] `UserNotFoundErrorCode` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Roadmaps.SearchRoadmapsRequest` (1):
@@ -131,32 +131,6 @@ Accessor: `client.roadmaps` · Source: `src/resources/roadmaps.ts` · 7 operatio
 | `UserNotFoundErrorCode` | `userNotFoundErrorCodeSchema` | `src/models/user-not-found-error-code.ts` |
 | `InternalServerErrorCode` | `internalServerErrorCodeSchema` | `src/models/internal-server-error-code.ts` |
 
-### sortRoadmap
-
-- **Signature**: `sortRoadmap(request?: Roadmaps.SortRoadmapRequest, options?: RequestOptions): ApiPromise<undefined, Roadmaps.SortRoadmapError>`
-- **Wire**: `POST /roadmaps/sort`
-- **Auth**: `bearerAuth`
-- **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
-- **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `undefined` — the operation resolves to nothing
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Roadmaps.SortRoadmapError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"roadmapsSortResponse"` [401] `RoadmapsSortResponse` · `"roadmapsSortResponseSortRoadmap"` [403] `RoadmapsSortResponseSortRoadmap` · `"userNotFoundErrorCode"` [404] `UserNotFoundErrorCode` · `"roadmapsSortResponseSortRoadmapOneOf"` [500] `RoadmapsSortResponseSortRoadmapOneOf` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
-
-**Fields** — `Roadmaps.SortRoadmapRequest` (1):
-
-| Field | Channel | Type | Req |
-| --- | --- | --- | --- |
-| `body` | `body` | `SortRoadmapRequestBody` | no |
-
-| Type | Schema value | Source |
-| --- | --- | --- |
-| `SortRoadmapRequestBody` | `sortRoadmapRequestBodySchema` | `src/models/sort-roadmap-request-body.ts` |
-| `InvalidAuthHeaderErrorCode` | `invalidAuthHeaderErrorCodeSchema` | `src/models/invalid-auth-header-error-code.ts` |
-| `RoadmapsSortResponse` | `roadmapsSortResponseSchema` | `src/models/unions/roadmaps-sort-response.ts` |
-| `RoadmapsSortResponseSortRoadmap` | `roadmapsSortResponseSortRoadmapSchema` | `src/models/unions/roadmaps-sort-response-sort-roadmap.ts` |
-| `UserNotFoundErrorCode` | `userNotFoundErrorCodeSchema` | `src/models/user-not-found-error-code.ts` |
-| `RoadmapsSortResponseSortRoadmapOneOf` | `roadmapsSortResponseSortRoadmapOneOfSchema` | `src/models/unions/roadmaps-sort-response-sort-roadmap-one-of.ts` |
-
 ### updateRoadmap
 
 - **Signature**: `updateRoadmap(request?: Roadmaps.UpdateRoadmapRequest, options?: RequestOptions): ApiPromise<UpdateRoadmapResponseBody, Roadmaps.UpdateRoadmapError>`
@@ -165,7 +139,7 @@ Accessor: `client.roadmaps` · Source: `src/resources/roadmaps.ts` · 7 operatio
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `UpdateRoadmapResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Roadmaps.UpdateRoadmapError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Roadmaps.UpdateRoadmapError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"roadmapsResponseCreateRoadmap"` [401] `RoadmapsResponseCreateRoadmap` · `"roadmapsResponseCreateRoadmapOneOf"` [403] `RoadmapsResponseCreateRoadmapOneOf` · `"userNotFoundErrorCode"` [404] `UserNotFoundErrorCode` · `"roadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCode"` [500] `RoadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Roadmaps.UpdateRoadmapRequest` (1):

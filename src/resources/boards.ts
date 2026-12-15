@@ -136,7 +136,7 @@ export class Boards {
    * @throws {@link Boards.CheckBoardNameError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    *
@@ -179,7 +179,7 @@ export class Boards {
    * @throws {@link Boards.CheckBoardSlugError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -220,7 +220,7 @@ export class Boards {
    * @throws {@link Boards.CreateBoardError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -261,7 +261,7 @@ export class Boards {
    * @throws {@link Boards.DeleteBoardError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -302,7 +302,7 @@ export class Boards {
    * @throws {@link Boards.FilterPublicBoardsError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -349,7 +349,7 @@ export class Boards {
    * @throws {@link Boards.GetBoardByUrlError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -386,7 +386,7 @@ export class Boards {
    * @throws {@link Boards.ListBoardsError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -431,7 +431,7 @@ export class Boards {
    * @throws {@link Boards.UpdateBoardError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */

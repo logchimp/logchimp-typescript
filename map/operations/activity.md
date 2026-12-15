@@ -4,7 +4,7 @@
 
 Accessor: `client.activity` · Source: `src/resources/activity.ts` · 4 operations · Request and error types: namespace `Activity`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `log-chimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `logchimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### deleteComment
 
@@ -14,7 +14,7 @@ Accessor: `client.activity` · Source: `src/resources/activity.ts` · 4 operatio
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Activity.DeleteCommentError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Activity.DeleteCommentError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"postsCommentsResponse"` [401] `PostsCommentsResponse` · `"postsCommentsResponsePostComment"` [403] `PostsCommentsResponsePostComment` · `"postsCommentsResponse2"` [404] `PostsCommentsResponse` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Activity.DeleteCommentRequest` (2):
@@ -38,7 +38,7 @@ Accessor: `client.activity` · Source: `src/resources/activity.ts` · 4 operatio
 - **Auth**: `bearerAuth` or anonymous — sent when it is configured, otherwise nothing
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `GetPostActivityResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Activity.GetPostActivityError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Activity.GetPostActivityError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"postsActivityResponse"` [403] `PostsActivityResponse` · `"postNotFoundErrorCode"` [404] `PostNotFoundErrorCode` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Activity.GetPostActivityRequest` (4):
@@ -66,7 +66,7 @@ Accessor: `client.activity` · Source: `src/resources/activity.ts` · 4 operatio
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `CreatePostCommentResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Activity.PostCommentError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Activity.PostCommentError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"postsCommentsResponse"` [401] `PostsCommentsResponse` · `"postsCommentsResponsePostComment"` [403] `PostsCommentsResponsePostComment` · `"postsCommentsResponsePostCommentOneOf"` [404] `PostsCommentsResponsePostCommentOneOf` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Activity.PostCommentRequest` (2):
@@ -94,7 +94,7 @@ Accessor: `client.activity` · Source: `src/resources/activity.ts` · 4 operatio
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `UpdatePostCommentResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Activity.UpdateCommentError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Activity.UpdateCommentError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"postsCommentsResponse"` [401] `PostsCommentsResponse` · `"postsCommentsResponsePostComment"` [403] `PostsCommentsResponsePostComment` · `"postsCommentsResponse2"` [404] `PostsCommentsResponse` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Activity.UpdateCommentRequest` (3):

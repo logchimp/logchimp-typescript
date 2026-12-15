@@ -4,7 +4,7 @@
 
 Accessor: `client.users` · Source: `src/resources/users.ts` · 1 operation · Request and error types: namespace `Users`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `log-chimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `logchimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### filterUsers
 
@@ -13,7 +13,7 @@ Accessor: `client.users` · Source: `src/resources/users.ts` · 1 operation · R
 - **Auth**: `bearerAuth`
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `GetUsersResponseBodyFilterUsers`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Users.FilterUsersError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Users.FilterUsersError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"usersResponse"` [401] `UsersResponse` · `"usersResponse2"` [403] `UsersResponse` · `"userNotFoundErrorCode"` [404] `UserNotFoundErrorCode` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Users.FilterUsersRequest` (5):
