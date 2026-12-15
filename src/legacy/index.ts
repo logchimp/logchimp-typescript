@@ -34,6 +34,8 @@ import type {
 } from "./types.js";
 import * as Errors from "./error.js";
 
+export * from "./error.js";
+
 /* -------------------------------------------------------------------------------------------------
  * Promise compatibility
  * ----------------------------------------------------------------------------------------------- */
@@ -44,6 +46,64 @@ export type LegacyPromise<T> = Promise<T> & {
 };
 
 /**
+ * Per-call options in the v0.0.2 (Stainless) shape.
+ *
+ * The new engine's {@link RequestOptions} has no `path` / `method`, but the old SDK let a caller
+ * override the request's path (and method) per call — the generated API-resource tests rely on it,
+ * passing `{ path: "/_unknown_path" }` to force a 404. The shim translates those two fields into a
+ * `beforeRequest` hook (see {@link toRequestOptions}) instead of silently dropping them.
+ */
+export type LegacyRequestOptions = RequestOptions & {
+  /** Replaces the operation's path, resolved against the client's `baseURL`. */
+  path?: string | undefined;
+  /** Replaces the operation's HTTP method. */
+  method?: string | undefined;
+};
+
+/**
+ * Translates legacy options to the new engine's options.
+ *
+ * A `path` override is applied relative to `baseURL` (the old SDK dialled `baseURL + path`), and
+ * the original query string is kept, so `boards.list(params, { path: "/_unknown_path" })` hits
+ * `<baseURL>/_unknown_path` with `params` still attached.
+ */
+function toRequestOptions(
+  options: LegacyRequestOptions | undefined,
+  baseURL: string,
+): RequestOptions | undefined {
+  if (options === undefined) return undefined;
+  const { path, method, ...rest } = options;
+  if (path === undefined && method === undefined) return options;
+
+  const overridePathAndMethod = (request: Request): Request => {
+    const url = new URL(request.url);
+    if (path !== undefined) {
+      if (/^https?:\/\//i.test(path)) {
+        const absolute = new URL(path);
+        url.protocol = absolute.protocol;
+        url.host = absolute.host;
+        url.pathname = absolute.pathname;
+      } else {
+        const base = new URL(baseURL);
+        url.protocol = base.protocol;
+        url.host = base.host;
+        url.pathname = `${base.pathname.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
+      }
+    }
+    const rewritten = new Request(url, request);
+    return method === undefined ? rewritten : new Request(rewritten, { method: method.toUpperCase() });
+  };
+
+  return {
+    ...rest,
+    hooks: {
+      ...rest.hooks,
+      beforeRequest: [...(rest.hooks?.beforeRequest ?? []), overridePathAndMethod],
+    },
+  };
+}
+
+/**
  * Converts a new SDK error to a legacy error.
  *
  * This maintains backwards compatibility: code catching `BadRequestError` from the v0.0.2 SDK
@@ -52,10 +112,10 @@ export type LegacyPromise<T> = Promise<T> & {
 function toLegacyError(error: unknown): never {
   // Handle the new SDK's ApiError
   if (error instanceof ApiError) {
+    // On the base ApiError `payload.kind` is a plain string, so comparing it to "undeclared"
+    // does not narrow; `"body" in payload` is the discriminant that does (see core/api-error.ts).
     const payload =
-      error.payload.kind === "undeclared"
-        ? undefined
-        : (error.payload.body as Record<string, unknown> | undefined);
+      "body" in error.payload ? (error.payload.body as Record<string, unknown> | undefined) : undefined;
 
     throw Errors.APIError.generate(error.status, payload, error.message, error.headers);
   }
@@ -97,26 +157,32 @@ async function wrapLegacyError<T>(promise: Promise<T>): Promise<T> {
 function withLegacyApi<T, E extends ApiError>(promise: ApiPromise<T, E>): LegacyPromise<T> {
   const legacyPromise = wrapLegacyError(promise) as unknown as LegacyPromise<T>;
 
-  const toResponse = async (): Promise<Response> => {
-    try {
-      const result = await promise.asApiResult();
-      if (!result.ok) {
-        // Convert the error result to a legacy error by constructing an ApiError
-        // and delegating to toLegacyError
-        const apiError = new ApiError({
-          method: result.method,
-          uri: result.uri,
-          status: result.status,
-          headers: result.headers,
-          payload: result.payload,
-        });
-        toLegacyError(apiError);
+  // Memoised, as in the v0.0.2 APIPromise: `asResponse()` and `withResponse()` hand back the
+  // *same* Response instance, so `withResponse().response === (await asResponse())` holds.
+  let responsePromise: Promise<Response> | undefined;
+  const toResponse = (): Promise<Response> => {
+    responsePromise ??= (async (): Promise<Response> => {
+      try {
+        const result = await promise.asApiResult();
+        if (!result.ok) {
+          // Convert the error result to a legacy error by constructing an ApiError
+          // and delegating to toLegacyError
+          const apiError = new ApiError({
+            method: result.method,
+            uri: result.uri,
+            status: result.status,
+            headers: result.headers,
+            payload: result.payload,
+          });
+          toLegacyError(apiError);
+        }
+        const body = result.value === undefined ? null : JSON.stringify(result.value);
+        return new Response(body, { status: result.status, headers: result.headers });
+      } catch (error) {
+        toLegacyError(error);
       }
-      const body = result.value === undefined ? null : JSON.stringify(result.value);
-      return new Response(body, { status: result.status, headers: result.headers });
-    } catch (error) {
-      toLegacyError(error);
-    }
+    })();
+    return responsePromise;
   };
 
   legacyPromise.asResponse = async () => wrapLegacyError(toResponse());
@@ -133,40 +199,51 @@ function withLegacyApi<T, E extends ApiError>(promise: ApiPromise<T, E>): Legacy
  * ----------------------------------------------------------------------------------------------- */
 
 class LegacyAuth {
-  constructor(private readonly client: LogchimpClient) {}
+  constructor(
+    private readonly client: LogchimpClient,
+    private readonly baseURL: string,
+  ) {}
 
-  login(body: AuthLoginParams, options?: RequestOptions) {
-    return withLegacyApi(this.client.auth2.userSignin({ body }, options));
+  login(body: AuthLoginParams, options?: LegacyRequestOptions) {
+    return withLegacyApi(this.client.auth2.userSignin({ body }, toRequestOptions(options, this.baseURL)));
   }
 
-  signup(body: AuthSignupParams, options?: RequestOptions) {
-    return withLegacyApi(this.client.auth2.userSignup({ body }, options));
+  signup(body: AuthSignupParams, options?: LegacyRequestOptions) {
+    return withLegacyApi(this.client.auth2.userSignup({ body }, toRequestOptions(options, this.baseURL)));
   }
 }
 
 class LegacyBoards {
-  constructor(private readonly client: LogchimpClient) {}
+  constructor(
+    private readonly client: LogchimpClient,
+    private readonly baseURL: string,
+  ) {}
 
-  list(query: BoardListParams = {}, options?: RequestOptions) {
+  list(query: BoardListParams = {}, options?: LegacyRequestOptions) {
     // v0.0.2 used `GET /boards`; in the new client that endpoint is `filterPublicBoards`.
     // `listBoards` is a different route (`GET /boards/get`).
-    return withLegacyApi(this.client.boards.filterPublicBoards(query, options));
+    return withLegacyApi(
+      this.client.boards.filterPublicBoards(query, toRequestOptions(options, this.baseURL)),
+    );
   }
 }
 
 class LegacyPosts {
-  constructor(private readonly client: LogchimpClient) {}
+  constructor(
+    private readonly client: LogchimpClient,
+    private readonly baseURL: string,
+  ) {}
 
-  create(body: PostCreateParams, options?: RequestOptions) {
-    return withLegacyApi(this.client.posts.createPost({ body }, options));
+  create(body: PostCreateParams, options?: LegacyRequestOptions) {
+    return withLegacyApi(this.client.posts.createPost({ body }, toRequestOptions(options, this.baseURL)));
   }
 
   /** v0.0.2 sent no body here; the new operation accepts an optional body, so forward an empty one. */
-  update(options?: RequestOptions) {
-    return withLegacyApi(this.client.posts.updatePost({}, options));
+  update(options?: LegacyRequestOptions) {
+    return withLegacyApi(this.client.posts.updatePost({}, toRequestOptions(options, this.baseURL)));
   }
 
-  list(body: PostListParams, options?: RequestOptions) {
+  list(body: PostListParams, options?: LegacyRequestOptions) {
     const filterBody = {
       ...(body.boardId !== undefined ? { boardId: body.boardId } : {}),
       ...(body.roadmapId !== undefined ? { roadmapId: body.roadmapId } : {}),
@@ -175,27 +252,39 @@ class LegacyPosts {
       ...(body.userId !== undefined ? { userId: body.userId } : {}),
     } as unknown as NonNullable<NonNullable<Parameters<LogchimpClient["posts"]["filterPosts"]>[0]>["body"]>;
 
-    return withLegacyApi(this.client.posts.filterPosts({ created: body.created, body: filterBody }, options));
+    return withLegacyApi(
+      this.client.posts.filterPosts(
+        { created: body.created, body: filterBody },
+        toRequestOptions(options, this.baseURL),
+      ),
+    );
   }
 
-  delete(body: PostDeleteParams, options?: RequestOptions) {
-    return withLegacyApi(this.client.posts.deletePost({ body: { id: body.id } }, options));
+  delete(body: PostDeleteParams, options?: LegacyRequestOptions) {
+    return withLegacyApi(
+      this.client.posts.deletePost({ body: { id: body.id } }, toRequestOptions(options, this.baseURL)),
+    );
   }
 
-  retrieveBySlug(body: PostRetrieveBySlugParams, options?: RequestOptions) {
+  retrieveBySlug(body: PostRetrieveBySlugParams, options?: LegacyRequestOptions) {
     const slugBody = {
       slug: body.slug,
       ...(body.userId !== undefined ? { userId: body.userId } : {}),
     } as unknown as NonNullable<NonNullable<Parameters<LogchimpClient["posts"]["postBySlug"]>[0]>["body"]>;
 
-    return withLegacyApi(this.client.posts.postBySlug({ body: slugBody }, options));
+    return withLegacyApi(
+      this.client.posts.postBySlug({ body: slugBody }, toRequestOptions(options, this.baseURL)),
+    );
   }
 }
 
 class LegacyRoadmaps {
-  constructor(private readonly client: LogchimpClient) {}
+  constructor(
+    private readonly client: LogchimpClient,
+    private readonly baseURL: string,
+  ) {}
 
-  list(query: RoadmapListParams = {}, options?: RequestOptions) {
+  list(query: RoadmapListParams = {}, options?: LegacyRequestOptions) {
     return withLegacyApi(
       this.client.roadmaps.filterRoadmaps(
         {
@@ -203,29 +292,40 @@ class LegacyRoadmaps {
           ...(query.first !== undefined ? { first: String(query.first) } : {}),
           ...(query.visibility !== undefined ? { visibility: query.visibility } : {}),
         },
-        options,
+        toRequestOptions(options, this.baseURL),
       ),
     );
   }
 
-  retrieveByURL(url: string, options?: RequestOptions) {
-    return withLegacyApi(this.client.roadmaps.getRoadmapByUrl({ url }, options));
+  retrieveByURL(url: string, options?: LegacyRequestOptions) {
+    return withLegacyApi(
+      this.client.roadmaps.getRoadmapByUrl({ url }, toRequestOptions(options, this.baseURL)),
+    );
   }
 
-  searchByName(name: string, options?: RequestOptions) {
-    return withLegacyApi(this.client.roadmaps.searchRoadmaps({ name }, options));
+  searchByName(name: string, options?: LegacyRequestOptions) {
+    return withLegacyApi(
+      this.client.roadmaps.searchRoadmaps({ name }, toRequestOptions(options, this.baseURL)),
+    );
   }
 }
 
 class LegacyVotes {
-  constructor(private readonly client: LogchimpClient) {}
+  constructor(
+    private readonly client: LogchimpClient,
+    private readonly baseURL: string,
+  ) {}
 
-  add(body: VoteAddParams, options?: RequestOptions) {
-    return withLegacyApi(this.client.votesApi.addVoteToPost({ body }, options));
+  add(body: VoteAddParams, options?: LegacyRequestOptions) {
+    return withLegacyApi(
+      this.client.votesApi.addVoteToPost({ body }, toRequestOptions(options, this.baseURL)),
+    );
   }
 
-  remove(body: VoteRemoveParams, options?: RequestOptions) {
-    return withLegacyApi(this.client.votesApi.removeVoteFromPost({ body }, options));
+  remove(body: VoteRemoveParams, options?: LegacyRequestOptions) {
+    return withLegacyApi(
+      this.client.votesApi.removeVoteFromPost({ body }, toRequestOptions(options, this.baseURL)),
+    );
   }
 }
 
@@ -260,19 +360,22 @@ export class Logchimp {
   readonly logger: unknown;
   readonly logLevel: string | undefined;
 
-  static LogchimpError: typeof Errors.LogchimpError;
-  static APIError: typeof Errors.APIError;
-  static APIConnectionError: typeof Errors.APIConnectionError;
-  static APIConnectionTimeoutError: typeof Errors.APIConnectionTimeoutError;
-  static APIUserAbortError: typeof Errors.APIUserAbortError;
-  static NotFoundError: typeof Errors.NotFoundError;
-  static ConflictError: typeof Errors.ConflictError;
-  static RateLimitError: typeof Errors.RateLimitError;
-  static BadRequestError: typeof Errors.BadRequestError;
-  static AuthenticationError: typeof Errors.AuthenticationError;
-  static InternalServerError: typeof Errors.InternalServerError;
-  static PermissionDeniedError: typeof Errors.PermissionDeniedError;
-  static UnprocessableEntityError: typeof Errors.UnprocessableEntityError;
+  // These must be *assigned*, not just declared: a bare `static X: typeof X;` is a type-only
+  // declaration that is erased at runtime, leaving `Logchimp.NotFoundError === undefined` even
+  // though the classes exist in `./error.js`.
+  static LogchimpError = Errors.LogchimpError;
+  static APIError = Errors.APIError;
+  static APIConnectionError = Errors.APIConnectionError;
+  static APIConnectionTimeoutError = Errors.APIConnectionTimeoutError;
+  static APIUserAbortError = Errors.APIUserAbortError;
+  static NotFoundError = Errors.NotFoundError;
+  static ConflictError = Errors.ConflictError;
+  static RateLimitError = Errors.RateLimitError;
+  static BadRequestError = Errors.BadRequestError;
+  static AuthenticationError = Errors.AuthenticationError;
+  static InternalServerError = Errors.InternalServerError;
+  static PermissionDeniedError = Errors.PermissionDeniedError;
+  static UnprocessableEntityError = Errors.UnprocessableEntityError;
 
   readonly auth: LegacyAuth;
   readonly boards: LegacyBoards;
@@ -314,11 +417,11 @@ export class Logchimp {
       },
     });
 
-    this.auth = new LegacyAuth(this.#client);
-    this.boards = new LegacyBoards(this.#client);
-    this.posts = new LegacyPosts(this.#client);
-    this.roadmaps = new LegacyRoadmaps(this.#client);
-    this.votes = new LegacyVotes(this.#client);
+    this.auth = new LegacyAuth(this.#client, baseURL);
+    this.boards = new LegacyBoards(this.#client, baseURL);
+    this.posts = new LegacyPosts(this.#client, baseURL);
+    this.roadmaps = new LegacyRoadmaps(this.#client, baseURL);
+    this.votes = new LegacyVotes(this.#client, baseURL);
   }
 
   /** Re-create the client with some options overridden, as the v0.0.2 client did. */
