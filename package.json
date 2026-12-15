@@ -52,6 +52,8 @@
     "smoke": "node -e \"require('logchimp')\" && node --input-type=module -e \"import('logchimp')\"",
     "typecheck": "tsc --noEmit",
     "typecheck:dom": "tsc --noEmit -p tsconfig.dom.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "lint": "oxlint --type-aware --max-warnings=0 src",
     "format": "oxfmt src",
     "format:check": "oxfmt --check src"
@@ -67,7 +69,8 @@
     "oxlint": "^1.76.0",
     "oxlint-tsgolint": "^7.0.2001",
     "tshy": "^4.1.3",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "zod": "^4.1.0"
