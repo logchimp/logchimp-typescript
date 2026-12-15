@@ -39,8 +39,6 @@ import { Customers } from "./resources/customers.js";
 import { MeApi } from "./resources/me-api.js";
 import { Posts } from "./resources/posts.js";
 import { Roadmaps } from "./resources/roadmaps.js";
-import { Roles } from "./resources/roles.js";
-import { Settings } from "./resources/settings.js";
 import { Users } from "./resources/users.js";
 import { VotesApi } from "./resources/votes-api.js";
 import { buildServers, type Servers } from "./servers.js";
@@ -54,7 +52,7 @@ import { buildServers, type Servers } from "./servers.js";
  * * [Documentation](https://docs.logchimp.app)
  * * [GitHub](https://github.com/logchimp/logchimp)
  */
-export class LogChimpClient {
+export class LogchimpClient {
   readonly #rawClient: RawClient;
   readonly #servers: Servers;
   readonly #auth: AuthSchemes;
@@ -66,17 +64,15 @@ export class LogChimpClient {
   #activity?: Activity;
   #boards?: Boards;
   #roadmaps?: Roadmaps;
-  #roles?: Roles;
-  #settings?: Settings;
   #votesApi?: VotesApi;
 
   constructor(options: ClientOptions = {}) {
     this.#rawClient = new RawClient({
-      ...buildCoreClientOptions(options, "LOG_CHIMP_LOG"),
+      ...buildCoreClientOptions(options, "LOGCHIMP_LOG"),
       defaultHeaders: [
-        { name: "User-Agent", value: "LogChimpClient/0.7.1 TypeScript", schema: s.string() },
+        { name: "User-Agent", value: "LogchimpClient/0.7.2 TypeScript", schema: s.string() },
         { name: "X-APIMatic-Lang", value: "TypeScript", schema: s.string() },
-        { name: "X-APIMatic-Package-Version", value: "0.7.1", schema: s.string() },
+        { name: "X-APIMatic-Package-Version", value: "0.7.2", schema: s.string() },
         { name: "X-APIMatic-Gen-Version", value: "4.0.0", schema: s.string() },
         { name: "X-APIMatic-OS", value: host.operatingSystem(), schema: s.optional(s.string()) },
         { name: "X-APIMatic-Runtime", value: host.runtimeDescription(), schema: s.optional(s.string()) },
@@ -94,7 +90,7 @@ export class LogChimpClient {
    * Endpoints related to account authentication
    */
   get auth2(): Auth {
-    return (this.#auth2 ??= new Auth(this.#rawClient, this.#servers, this.#auth));
+    return (this.#auth2 ??= new Auth(this.#rawClient, this.#servers));
   }
 
   /**
@@ -146,20 +142,6 @@ export class LogChimpClient {
     return (this.#roadmaps ??= new Roadmaps(this.#rawClient, this.#servers, this.#auth));
   }
 
-  /**
-   * Endpoints related to roles and permissions
-   */
-  get roles(): Roles {
-    return (this.#roles ??= new Roles(this.#rawClient, this.#servers, this.#auth));
-  }
-
-  /**
-   * Endpoints related to LogChimp settings
-   */
-  get settings(): Settings {
-    return (this.#settings ??= new Settings(this.#rawClient, this.#servers, this.#auth));
-  }
-
   get votesApi(): VotesApi {
     return (this.#votesApi ??= new VotesApi(this.#rawClient, this.#servers, this.#auth));
   }
@@ -172,17 +154,17 @@ export class LogChimpClient {
    *
    * @returns OK
    *
-   * @throws {@link LogChimpClient.SearchBoardByNameError} when the API answers with an error status
+   * @throws {@link LogchimpClient.SearchBoardByNameError} when the API answers with an error status
    * — narrow on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
   searchBoardByName(
-    request: LogChimpClient.SearchBoardByNameRequest,
+    request: LogchimpClient.SearchBoardByNameRequest,
     options?: RequestOptions,
-  ): ApiPromise<SearchBoardResponseBody, LogChimpClient.SearchBoardByNameError> {
+  ): ApiPromise<SearchBoardResponseBody, LogchimpClient.SearchBoardByNameError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -195,7 +177,7 @@ export class LogChimpClient {
       },
       {
         success: { kind: "json", schema: searchBoardResponseBodySchema },
-        errorFactory: LogChimpClient.SearchBoardByNameError,
+        errorFactory: LogchimpClient.SearchBoardByNameError,
       },
       options,
     );
@@ -211,7 +193,7 @@ export class LogChimpClient {
    *
    * @throws {@link ApiError} when the API answers with an error status
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -235,7 +217,7 @@ export class LogChimpClient {
   }
 }
 
-export namespace LogChimpClient {
+export namespace LogchimpClient {
   export type SearchBoardByNameRequest = {
     /** Name of the board */
     name: string;

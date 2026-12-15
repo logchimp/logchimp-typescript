@@ -1,4 +1,4 @@
-export { LogChimpClient } from "./client.js";
+export { LogchimpClient } from "./client.js";
 export type { ClientOptions } from "./client-options.js";
 
 export type { SecretProvider } from "./core/auth/credentials.js";
@@ -11,8 +11,6 @@ export { Posts } from "./resources/posts.js";
 export { Activity } from "./resources/activity.js";
 export { Boards } from "./resources/boards.js";
 export { Roadmaps } from "./resources/roadmaps.js";
-export { Roles } from "./resources/roles.js";
-export { Settings } from "./resources/settings.js";
 export { VotesApi } from "./resources/votes-api.js";
 
 export { apiStatusSchema, type ApiStatus } from "./models/api-status.js";
@@ -36,38 +34,6 @@ export {
   addVoteToPostResponseBodySchema,
   type AddVoteToPostResponseBody,
 } from "./models/add-vote-to-post-response-body.js";
-export {
-  assignRoleToUserResponseBodySchema,
-  type AssignRoleToUserResponseBody,
-} from "./models/unions/assign-role-to-user-response-body.js";
-export {
-  assignRoleToUserResponseBodyErrorSchema,
-  type AssignRoleToUserResponseBodyError,
-} from "./models/assign-role-to-user-response-body-error.js";
-export {
-  assignRoleToUserResponseBodySuccessSchema,
-  type AssignRoleToUserResponseBodySuccess,
-} from "./models/assign-role-to-user-response-body-success.js";
-export {
-  authEmailValidateResponseSchema,
-  type AuthEmailValidateResponse,
-} from "./models/unions/auth-email-validate-response.js";
-export {
-  authEmailValidateResponseValidateEmailVerificationTokenSchema,
-  type AuthEmailValidateResponseValidateEmailVerificationToken,
-} from "./models/unions/auth-email-validate-response-validate-email-verification-token.js";
-export {
-  authEmailVerifyResponseSchema,
-  type AuthEmailVerifyResponse,
-} from "./models/unions/auth-email-verify-response.js";
-export {
-  authEmailVerifyResponseSendVerificationEmailSchema,
-  type AuthEmailVerifyResponseSendVerificationEmail,
-} from "./models/unions/auth-email-verify-response-send-verification-email.js";
-export {
-  authEmailVerifyResponseSendVerificationEmailOneOfSchema,
-  type AuthEmailVerifyResponseSendVerificationEmailOneOf,
-} from "./models/unions/auth-email-verify-response-send-verification-email-one-of.js";
 export { authLoginResponseSchema, type AuthLoginResponse } from "./models/unions/auth-login-response.js";
 export {
   authLoginResponseUserSigninSchema,
@@ -82,47 +48,6 @@ export {
   authMeResponseGetAuthUserInfoSchema,
   type AuthMeResponseGetAuthUserInfo,
 } from "./models/unions/auth-me-response-get-auth-user-info.js";
-export {
-  authOidcCallbackResponseSchema,
-  type AuthOidcCallbackResponse,
-} from "./models/unions/auth-oidc-callback-response.js";
-export {
-  authOidcCallbackResponseOidcCallbackSchema,
-  type AuthOidcCallbackResponseOidcCallback,
-} from "./models/unions/auth-oidc-callback-response-oidc-callback.js";
-export {
-  authPasswordResetResponseSchema,
-  type AuthPasswordResetResponse,
-} from "./models/unions/auth-password-reset-response.js";
-export {
-  authPasswordResetResponseSendPasswordResetEmailSchema,
-  type AuthPasswordResetResponseSendPasswordResetEmail,
-} from "./models/unions/auth-password-reset-response-send-password-reset-email.js";
-export {
-  authPasswordSetResponseSchema,
-  type AuthPasswordSetResponse,
-} from "./models/unions/auth-password-set-response.js";
-export {
-  authPasswordSetResponseSetNewPasswordSchema,
-  type AuthPasswordSetResponseSetNewPassword,
-} from "./models/unions/auth-password-set-response-set-new-password.js";
-export {
-  authPasswordSetResponseSetNewPasswordOneOfSchema,
-  type AuthPasswordSetResponseSetNewPasswordOneOf,
-} from "./models/unions/auth-password-set-response-set-new-password-one-of.js";
-export {
-  authPasswordValidateTokenResponseSchema,
-  type AuthPasswordValidateTokenResponse,
-} from "./models/unions/auth-password-validate-token-response.js";
-export { authSetupResponseSchema, type AuthSetupResponse } from "./models/unions/auth-setup-response.js";
-export {
-  authSetupResponseSiteSetupSchema,
-  type AuthSetupResponseSiteSetup,
-} from "./models/unions/auth-setup-response-site-setup.js";
-export {
-  authSetupResponseSiteSetupOneOfSchema,
-  type AuthSetupResponseSiteSetupOneOf,
-} from "./models/unions/auth-setup-response-site-setup-one-of.js";
 export { authSignupResponseSchema, type AuthSignupResponse } from "./models/unions/auth-signup-response.js";
 export {
   authSignupResponseUserSignupSchema,
@@ -132,17 +57,12 @@ export {
   authSignupResponseUserSignupOneOfSchema,
   type AuthSignupResponseUserSignupOneOf,
 } from "./models/unions/auth-signup-response-user-signup-one-of.js";
-export {
-  authEmailVerifyResponseBodySchema,
-  type AuthEmailVerifyResponseBody,
-} from "./models/auth-email-verify-response-body.js";
 export { authMeResponseBodySchema, type AuthMeResponseBody } from "./models/auth-me-response-body.js";
 export { authUserSchema, type AuthUser } from "./models/auth-user.js";
 export {
   authorizationFailedErrorCodeSchema,
   type AuthorizationFailedErrorCode,
 } from "./models/authorization-failed-error-code.js";
-export { boardDetailSchema, type BoardDetail } from "./models/board-detail.js";
 export {
   boardIdMissingErrorCodeSchema,
   type BoardIdMissingErrorCode,
@@ -231,14 +151,6 @@ export {
   checkBoardSlugResponseBodySchema,
   type CheckBoardSlugResponseBody,
 } from "./models/check-board-slug-response-body.js";
-export {
-  checkLicenseControllerResponseBodySchema,
-  type CheckLicenseControllerResponseBody,
-} from "./models/check-license-controller-response-body.js";
-export {
-  checkUserDashboardAccessResponseBodySchema,
-  type CheckUserDashboardAccessResponseBody,
-} from "./models/check-user-dashboard-access-response-body.js";
 export { commentItemSchema, type CommentItem } from "./models/comment-item.js";
 export {
   commentNotFoundErrorCodeSchema,
@@ -261,10 +173,6 @@ export {
   type CreatePostCommentResponseBody,
 } from "./models/create-post-comment-response-body.js";
 export {
-  createPostEeRequestBodySchema,
-  type CreatePostEeRequestBody,
-} from "./models/create-post-ee-request-body.js";
-export {
   createPostRequestBodySchema,
   type CreatePostRequestBody,
 } from "./models/create-post-request-body.js";
@@ -280,18 +188,6 @@ export {
   createRoadmapResponseBodySchema,
   type CreateRoadmapResponseBody,
 } from "./models/create-roadmap-response-body.js";
-export {
-  createRoleResponseBodySchema,
-  type CreateRoleResponseBody,
-} from "./models/create-role-response-body.js";
-export {
-  createSiteSetupRequestBodySchema,
-  type CreateSiteSetupRequestBody,
-} from "./models/create-site-setup-request-body.js";
-export {
-  createSiteSetupResponseBodySchema,
-  type CreateSiteSetupResponseBody,
-} from "./models/create-site-setup-response-body.js";
 export { currentUserVoteSchema, type CurrentUserVote } from "./models/current-user-vote.js";
 export { cursorPaginationMetaSchema, type CursorPaginationMeta } from "./models/cursor-pagination-meta.js";
 export {
@@ -326,14 +222,6 @@ export {
   type EmailInvalidErrorCode,
 } from "./models/email-invalid-error-code.js";
 export {
-  emailVerifiedErrorCodeSchema,
-  type EmailVerifiedErrorCode,
-} from "./models/email-verified-error-code.js";
-export {
-  emailVerifiedErrorCodeErrorSchema,
-  type EmailVerifiedErrorCodeError,
-} from "./models/email-verified-error-code-error.js";
-export {
   filterBoardResponseBodySchema,
   type FilterBoardResponseBody,
 } from "./models/filter-board-response-body.js";
@@ -346,10 +234,6 @@ export {
   type FilterBoardResponseBodyFilterPublicBoards,
 } from "./models/unions/filter-board-response-body-filter-public-boards.js";
 export { FilterVisibilityEnum, filterVisibilityEnumSchema } from "./models/filter-visibility-enum.js";
-export {
-  genericApiErrorResponseBodySchema,
-  type GenericApiErrorResponseBody,
-} from "./models/generic-api-error-response-body.js";
 export {
   getBoardByUrlResponseBodySchema,
   type GetBoardByUrlResponseBody,
@@ -383,10 +267,6 @@ export {
   type GetFilterRoadmapsResponseBody,
 } from "./models/get-filter-roadmaps-response-body.js";
 export {
-  getFilterRolesResponseBodySchema,
-  type GetFilterRolesResponseBody,
-} from "./models/get-filter-roles-response-body.js";
-export {
   getPostActivityResponseBodySchema,
   type GetPostActivityResponseBody,
 } from "./models/get-post-activity-response-body.js";
@@ -406,22 +286,6 @@ export {
   getRoadmapByUrlResponseBodySchema,
   type GetRoadmapByUrlResponseBody,
 } from "./models/get-roadmap-by-url-response-body.js";
-export {
-  getRoleByIdResponseBodySchema,
-  type GetRoleByIdResponseBody,
-} from "./models/get-role-by-id-response-body.js";
-export {
-  getSiteSettingsLabsResponseBodySchema,
-  type GetSiteSettingsLabsResponseBody,
-} from "./models/get-site-settings-labs-response-body.js";
-export {
-  getSiteSettingsResponseBodySchema,
-  type GetSiteSettingsResponseBody,
-} from "./models/get-site-settings-response-body.js";
-export {
-  getSiteSetupResponseBodySchema,
-  type GetSiteSetupResponseBody,
-} from "./models/get-site-setup-response-body.js";
 export {
   getUserProfileResponseBodySchema,
   type GetUserProfileResponseBody,
@@ -443,7 +307,6 @@ export {
   internalServerErrorCodeErrorSchema,
   type InternalServerErrorCodeError,
 } from "./models/internal-server-error-code-error.js";
-export { internalSiteSettingsSchema, type InternalSiteSettings } from "./models/internal-site-settings.js";
 export {
   invalidAuthHeaderErrorCodeSchema,
   type InvalidAuthHeaderErrorCode,
@@ -457,17 +320,9 @@ export {
   type InvalidAuthHeaderFormatErrorCode,
 } from "./models/invalid-auth-header-format-error-code.js";
 export {
-  invalidEmailDomainErrorCodeSchema,
-  type InvalidEmailDomainErrorCode,
-} from "./models/invalid-email-domain-error-code.js";
-export {
   invalidPasswordErrorCodeSchema,
   type InvalidPasswordErrorCode,
 } from "./models/invalid-password-error-code.js";
-export {
-  invalidRoleIdErrorCodeSchema,
-  type InvalidRoleIdErrorCode,
-} from "./models/invalid-role-id-error-code.js";
 export {
   invalidTokenErrorCodeSchema,
   type InvalidTokenErrorCode,
@@ -492,34 +347,18 @@ export {
   licenseValidationFailedErrorCodeSchema,
   type LicenseValidationFailedErrorCode,
 } from "./models/license-validation-failed-error-code.js";
-export {
-  licenseValidationFailedErrorCodeErrorSchema,
-  type LicenseValidationFailedErrorCodeError,
-} from "./models/license-validation-failed-error-code-error.js";
 export { loginRequestBodySchema, type LoginRequestBody } from "./models/login-request-body.js";
 export { loginResponseBodySchema, type LoginResponseBody } from "./models/login-response-body.js";
 export {
   mailConfigurationMissingErrorCodeSchema,
   type MailConfigurationMissingErrorCode,
 } from "./models/mail-configuration-missing-error-code.js";
-export {
-  mailConfigurationMissingErrorCodeErrorSchema,
-  type MailConfigurationMissingErrorCodeError,
-} from "./models/mail-configuration-missing-error-code-error.js";
 export { meSchema, type Me } from "./models/me.js";
-export {
-  mePermissionsResponseBodySchema,
-  type MePermissionsResponseBody,
-} from "./models/me-permissions-response-body.js";
 export { meProfileSchema, type MeProfile } from "./models/me-profile.js";
 export {
   missingPasswordErrorCodeSchema,
   type MissingPasswordErrorCode,
 } from "./models/missing-password-error-code.js";
-export {
-  missingTokenErrorCodeSchema,
-  type MissingTokenErrorCode,
-} from "./models/missing-token-error-code.js";
 export {
   notEnoughPermissionErrorCodeSchema,
   type NotEnoughPermissionErrorCode,
@@ -529,17 +368,12 @@ export {
   type NotEnoughPermissionErrorCodeError,
 } from "./models/not-enough-permission-error-code-error.js";
 export { Permission, permissionSchema } from "./models/permission.js";
-export { PermissionAction, permissionActionSchema } from "./models/permission-action.js";
-export { PermissionEntities, permissionEntitiesSchema } from "./models/permission-entities.js";
-export { PermissionScope, permissionScopeSchema } from "./models/permission-scope.js";
 export { postSchema, type Post } from "./models/post.js";
 export { postActivityItemSchema, type PostActivityItem } from "./models/post-activity-item.js";
-export { PostActivityTypeEnum, postActivityTypeEnumSchema } from "./models/post-activity-type-enum.js";
 export {
   PostActivityVisibilityEnum,
   postActivityVisibilityEnumSchema,
 } from "./models/post-activity-visibility-enum.js";
-export { postInfoSchema, type PostInfo } from "./models/post-info.js";
 export {
   postNotFoundErrorCodeSchema,
   type PostNotFoundErrorCode,
@@ -606,7 +440,6 @@ export {
   premiumFeatureRequiredErrorCodeSchema,
   type PremiumFeatureRequiredErrorCode,
 } from "./models/premium-feature-required-error-code.js";
-export { publicSiteSettingsSchema, type PublicSiteSettings } from "./models/public-site-settings.js";
 export { publicUserInfoSchema, type PublicUserInfo } from "./models/public-user-info.js";
 export {
   removeVoteRequestBodySchema,
@@ -616,8 +449,6 @@ export {
   removeVoteResponseBodySchema,
   type RemoveVoteResponseBody,
 } from "./models/remove-vote-response-body.js";
-export { resetSchema, type Reset } from "./models/reset.js";
-export { resetWithSuccessSchema, type ResetWithSuccess } from "./models/reset-with-success.js";
 export { roadmapSchema, type Roadmap } from "./models/roadmap.js";
 export {
   roadmapIdOrUrlMissingErrorCodeSchema,
@@ -648,42 +479,6 @@ export {
   type RoadmapsResponseCreateRoadmapOneOfOfInternalServerErrorCodeOrLicenseGuardErrorCode,
 } from "./models/unions/roadmaps-response-create-roadmap-one-of-of-internal-server-error-code-or-license-guard-error-code.js";
 export {
-  roadmapsSortResponseSchema,
-  type RoadmapsSortResponse,
-} from "./models/unions/roadmaps-sort-response.js";
-export {
-  roadmapsSortResponseSortRoadmapSchema,
-  type RoadmapsSortResponseSortRoadmap,
-} from "./models/unions/roadmaps-sort-response-sort-roadmap.js";
-export {
-  roadmapsSortResponseSortRoadmapOneOfSchema,
-  type RoadmapsSortResponseSortRoadmapOneOf,
-} from "./models/unions/roadmaps-sort-response-sort-roadmap-one-of.js";
-export { roleSchema, type Role } from "./models/role.js";
-export { roleItemSchema, type RoleItem } from "./models/role-item.js";
-export {
-  roleNotFoundErrorCodeSchema,
-  type RoleNotFoundErrorCode,
-} from "./models/role-not-found-error-code.js";
-export { rolesResponseSchema, type RolesResponse } from "./models/unions/roles-response.js";
-export {
-  rolesResponseFilterRolesSchema,
-  type RolesResponseFilterRoles,
-} from "./models/unions/roles-response-filter-roles.js";
-export {
-  rolesResponseFilterRolesOneOfSchema,
-  type RolesResponseFilterRolesOneOf,
-} from "./models/unions/roles-response-filter-roles-one-of.js";
-export { rolesUsersResponseSchema, type RolesUsersResponse } from "./models/unions/roles-users-response.js";
-export {
-  rolesUsersResponseAssignRoleToUserSchema,
-  type RolesUsersResponseAssignRoleToUser,
-} from "./models/unions/roles-users-response-assign-role-to-user.js";
-export {
-  rolesUsersResponseAssignRoleToUserOneOfSchema,
-  type RolesUsersResponseAssignRoleToUserOneOf,
-} from "./models/unions/roles-users-response-assign-role-to-user-one-of.js";
-export {
   searchBoardResponseBodySchema,
   type SearchBoardResponseBody,
 } from "./models/search-board-response-body.js";
@@ -692,56 +487,10 @@ export {
   type SearchRoadmapResponseBody,
 } from "./models/search-roadmap-response-body.js";
 export {
-  sendPasswordResetEmailRequestBodySchema,
-  type SendPasswordResetEmailRequestBody,
-} from "./models/send-password-reset-email-request-body.js";
-export {
-  sendPasswordResetEmailResponseBodySchema,
-  type SendPasswordResetEmailResponseBody,
-} from "./models/send-password-reset-email-response-body.js";
-export {
-  setNewPasswordRequestBodySchema,
-  type SetNewPasswordRequestBody,
-} from "./models/set-new-password-request-body.js";
-export {
-  setNewPasswordResponseBodySchema,
-  type SetNewPasswordResponseBody,
-} from "./models/set-new-password-response-body.js";
-export {
-  settingsLabsResponseSchema,
-  type SettingsLabsResponse,
-} from "./models/unions/settings-labs-response.js";
-export {
-  settingsLabsResponseUpdateLabsSettingsSchema,
-  type SettingsLabsResponseUpdateLabsSettings,
-} from "./models/unions/settings-labs-response-update-labs-settings.js";
-export {
-  settingsSiteResponseSchema,
-  type SettingsSiteResponse,
-} from "./models/unions/settings-site-response.js";
-export {
-  settingsSiteResponseUpdateSiteSettingsSchema,
-  type SettingsSiteResponseUpdateSiteSettings,
-} from "./models/unions/settings-site-response-update-site-settings.js";
-export {
   signupNotAllowedErrorCodeSchema,
   type SignupNotAllowedErrorCode,
 } from "./models/signup-not-allowed-error-code.js";
 export { signupResponseBodySchema, type SignupResponseBody } from "./models/signup-response-body.js";
-export { siteSettingsSchema, type SiteSettings } from "./models/site-settings.js";
-export { siteSettingsLabsSchema, type SiteSettingsLabs } from "./models/site-settings-labs.js";
-export {
-  siteSetupCompletedErrorCodeSchema,
-  type SiteSetupCompletedErrorCode,
-} from "./models/site-setup-completed-error-code.js";
-export {
-  sortRoadmapEntityItemSchema,
-  type SortRoadmapEntityItem,
-} from "./models/sort-roadmap-entity-item.js";
-export {
-  sortRoadmapRequestBodySchema,
-  type SortRoadmapRequestBody,
-} from "./models/sort-roadmap-request-body.js";
 export { SortTypeEnum, sortTypeEnumSchema } from "./models/sort-type-enum.js";
 export {
   SortTypeEnumVariantGbnowg,
@@ -773,10 +522,6 @@ export {
   type UpdatePostEeRequestBody,
 } from "./models/update-post-ee-request-body.js";
 export {
-  updatePostRequestBodySchema,
-  type UpdatePostRequestBody,
-} from "./models/update-post-request-body.js";
-export {
   updatePostResponseBodySchema,
   type UpdatePostResponseBody,
 } from "./models/update-post-response-body.js";
@@ -788,30 +533,6 @@ export {
   updateRoadmapResponseBodySchema,
   type UpdateRoadmapResponseBody,
 } from "./models/update-roadmap-response-body.js";
-export {
-  updateRoleRequestBodySchema,
-  type UpdateRoleRequestBody,
-} from "./models/update-role-request-body.js";
-export {
-  updateRoleResponseBodySchema,
-  type UpdateRoleResponseBody,
-} from "./models/update-role-response-body.js";
-export {
-  updateSiteSettingsLabsRequestBodySchema,
-  type UpdateSiteSettingsLabsRequestBody,
-} from "./models/update-site-settings-labs-request-body.js";
-export {
-  updateSiteSettingsLabsResponseBodySchema,
-  type UpdateSiteSettingsLabsResponseBody,
-} from "./models/update-site-settings-labs-response-body.js";
-export {
-  updateSiteSettingsRequestBodySchema,
-  type UpdateSiteSettingsRequestBody,
-} from "./models/update-site-settings-request-body.js";
-export {
-  updateSiteSettingsResponseBodySchema,
-  type UpdateSiteSettingsResponseBody,
-} from "./models/update-site-settings-response-body.js";
 export {
   updateUserProfileRequestBodySchema,
   type UpdateUserProfileRequestBody,
@@ -834,18 +555,6 @@ export {
 export { userVoteSchema, type UserVote } from "./models/user-vote.js";
 export { userVoteV2Schema, type UserVoteV2 } from "./models/user-vote-v2.js";
 export {
-  usersDashboardResponseSchema,
-  type UsersDashboardResponse,
-} from "./models/unions/users-dashboard-response.js";
-export {
-  usersPermissionsResponseSchema,
-  type UsersPermissionsResponse,
-} from "./models/unions/users-permissions-response.js";
-export {
-  usersPermissionsResponseGetUserPermissionsSchema,
-  type UsersPermissionsResponseGetUserPermissions,
-} from "./models/unions/users-permissions-response-get-user-permissions.js";
-export {
   usersProfileResponseSchema,
   type UsersProfileResponse,
 } from "./models/unions/users-profile-response.js";
@@ -854,23 +563,6 @@ export {
   type UsersProfileResponseGetUserProfile,
 } from "./models/unions/users-profile-response-get-user-profile.js";
 export { usersResponseSchema, type UsersResponse } from "./models/unions/users-response.js";
-export {
-  validateEmailVerificationTokenRequestBodySchema,
-  type ValidateEmailVerificationTokenRequestBody,
-} from "./models/validate-email-verification-token-request-body.js";
-export {
-  validateEmailVerificationTokenResponseBodySchema,
-  type ValidateEmailVerificationTokenResponseBody,
-} from "./models/validate-email-verification-token-response-body.js";
-export {
-  validatePasswordResetTokenRequestBodySchema,
-  type ValidatePasswordResetTokenRequestBody,
-} from "./models/validate-password-reset-token-request-body.js";
-export {
-  validatePasswordResetTokenResponseBodySchema,
-  type ValidatePasswordResetTokenResponseBody,
-} from "./models/validate-password-reset-token-response-body.js";
-export { verifySchema, type Verify } from "./models/verify.js";
 export { voteExistsErrorCodeSchema, type VoteExistsErrorCode } from "./models/vote-exists-error-code.js";
 export {
   voteExistsErrorCodeErrorSchema,
@@ -889,7 +581,7 @@ export {
 export { Protocol, protocolSchema } from "./models/protocol.js";
 
 export {
-  CoreError as LogChimpError,
+  CoreError as LogchimpError,
   ResponseError,
   DecodeError,
   EncodeError,

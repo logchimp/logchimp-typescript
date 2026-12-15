@@ -9,6 +9,6 @@ export type AuthSchemes = {
 
 export function buildAuthSchemes(options: ClientOptions): AuthSchemes {
   return {
-    bearerAuth: bearerAuth("bearerAuth", options.bearerAuth ?? environmentVariable("LOG_CHIMP_BEARER_AUTH")),
+    bearerAuth: bearerAuth("bearerAuth", options.bearerAuth ?? environmentVariable("LOGCHIMP_BEARER_AUTH")),
   };
 }

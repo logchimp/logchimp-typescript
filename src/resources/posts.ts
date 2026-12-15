@@ -122,7 +122,7 @@ export class Posts {
    * @throws {@link Posts.AddVoteOnBehalfOfUserError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -160,7 +160,7 @@ export class Posts {
    * @throws {@link Posts.CreatePostError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -201,7 +201,7 @@ export class Posts {
    * @throws {@link Posts.DeletePostError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -242,7 +242,7 @@ export class Posts {
    * @throws {@link Posts.FilterPostsError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -287,7 +287,7 @@ export class Posts {
    * @throws {@link Posts.GetPostVotesError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -327,7 +327,7 @@ export class Posts {
    * @throws {@link Posts.PostBySlugError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -368,7 +368,7 @@ export class Posts {
    * @throws {@link Posts.RemoveVoteOnBehalfOfUserError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
@@ -408,7 +408,7 @@ export class Posts {
    * @throws {@link Posts.UpdatePostError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link LogChimpError} when no usable response was produced: a connection failure, a
+   * @throws {@link LogchimpError} when no usable response was produced: a connection failure, a
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */

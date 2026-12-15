@@ -4,7 +4,7 @@
 
 Accessor: `client.votesApi` · Source: `src/resources/votes-api.ts` · 2 operations · Request and error types: namespace `VotesApi`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `log-chimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `logchimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### addVoteToPost
 
@@ -14,7 +14,7 @@ Accessor: `client.votesApi` · Source: `src/resources/votes-api.ts` · 2 operati
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `AddVoteToPostResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `VotesApi.AddVoteToPostError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `VotesApi.AddVoteToPostError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"votesResponse"` [401] `VotesResponse` · `"votesResponse2"` [403] `VotesResponse` · `"votesResponseAddVoteToPost"` [404] `VotesResponseAddVoteToPost` · `"voteExistsErrorCode"` [409] `VoteExistsErrorCode` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `VotesApi.AddVoteToPostRequest` (1):
@@ -41,7 +41,7 @@ Accessor: `client.votesApi` · Source: `src/resources/votes-api.ts` · 2 operati
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `RemoveVoteResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `VotesApi.RemoveVoteFromPostError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `VotesApi.RemoveVoteFromPostError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"votesResponse"` [401] `VotesResponse` · `"votesResponse2"` [403] `VotesResponse` · `"votesResponse3"` [404] `VotesResponse` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `VotesApi.RemoveVoteFromPostRequest` (1):
