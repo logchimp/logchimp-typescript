@@ -1,6 +1,12 @@
 export { LogchimpClient } from "./client.js";
 export type { ClientOptions } from "./client-options.js";
 
+/**
+ * Hand-written backwards-compatible facade (not generated). Keeps the v0.0.2 default import and
+ * method names working by forwarding to `LogchimpClient`.
+ */
+export { Logchimp as default, Logchimp, type LegacyClientOptions } from "./legacy.js";
+
 export type { SecretProvider } from "./core/auth/credentials.js";
 
 export { Auth } from "./resources/auth.js";
