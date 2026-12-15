@@ -1,8 +1,6 @@
-# logchimp
+# LogChimp
 
-[![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url]
-
-The logchimp SDK for TypeScript provides typed access to the logchimp REST APIs from Node.js and the browser.
+The LogChimp SDK for TypeScript provides typed access to the LogChimp REST APIs from Node.js and the browser.
 
 > [!TIP]
 > **Looking for a specific signature, request field, model, enum or error type?** This SDK ships a generated, machine-readable **[SDK map](sdk-map.md)** — a lookup index of the whole TypeScript surface. Consult it **before** grepping or scanning the source tree; it answers most contract questions directly and, where a source file is genuinely needed, names the exact one to open. Details under [SDK map](#sdk-map).
@@ -31,12 +29,34 @@ npm install <path-to-sdk>
 
 Create one client and reuse it. Configure its behaviour through [ClientOptions](src/client-options.ts).
 
-```ts
-import { LogchimpClient } from "logchimp";
+LogChimp currently does not support Client API tokens, please [share the feedback with your use-case](https://feedback.logchimp.app).
 
-const client = new LogchimpClient({
-  bearerAuth: "YOUR_BEARER_TOKEN",
-});
+As a workaround, you can use your account bearer token for authentication. 
+
+```ts
+import { LogchimpClient } from "@logchimp/sdk";
+
+function createClient(email: string, password: string): LogchimpClient {
+  // To make this safe for parallel calls, cache the login as a
+  // Promise<string> | undefined instead, so concurrent requests share one sign-in.
+  let token: string | undefined;
+
+  const client: LogChimpClient = new LogchimpClient({
+    bearerAuth: async () => {
+      if (token === undefined) {
+        const { user } = await client.auth2.userSignin({
+          body: { email, password },
+        });
+        token = user.authToken;
+      }
+      return token;
+    },
+  });
+
+  return client;
+}
+
+const client = createClient("email", "password");
 ```
 
 Nothing in `ClientOptions` is required — `new LogchimpClient()` compiles — and each option left out falls back to its default. This API declares one environment, so there is no environment to select and no host to state at the construction site.
@@ -46,11 +66,29 @@ Nothing in `ClientOptions` is required — `new LogchimpClient()` compiles — a
 The package ships both dialects from a single entry, so `require` works with full types. In a TypeScript CommonJS file use the `import ... = require(...)` form — a plain destructuring `require` runs fine but gives you `any`.
 
 ```ts
-import sdk = require("logchimp");
+import sdk = require("@logchimp/sdk");
 
-const client = new sdk.LogchimpClient({
-  bearerAuth: "YOUR_BEARER_TOKEN",
-});
+function createClient(email: string, password: string): sdk.LogchimpClient {
+  // To make this safe for parallel calls, cache the login as a
+  // Promise<string> | undefined instead, so concurrent requests share one sign-in.
+  let token: string | undefined;
+
+  const client: LogChimpClient = new sdk.LogchimpClient({
+    bearerAuth: async () => {
+      if (token === undefined) {
+        const { user } = await client.auth2.userSignin({
+          body: { email, password },
+        });
+        token = user.authToken;
+      }
+      return token;
+    },
+  });
+
+  return client;
+}
+
+const client = createClient("email", "password");
 ```
 
 ---
