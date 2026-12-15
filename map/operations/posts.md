@@ -4,7 +4,7 @@
 
 Accessor: `client.posts` · Source: `src/resources/posts.ts` · 8 operations · Request and error types: namespace `Posts`
 
-**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `log-chimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
+**Type sources**: every type an operation names, with the file that declares it and the schema value exported beside it. Import every name from `logchimp`; the `Source` path is where to **read** the shape, never what to import. `ApiError`, the runtime error family and the file vocabulary are excluded — see sdk-map.md.
 
 ### addVoteOnBehalfOfUser
 
@@ -14,7 +14,7 @@ Accessor: `client.posts` · Source: `src/resources/posts.ts` · 8 operations · 
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `AddVoteOnBehalfOfUserResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Posts.AddVoteOnBehalfOfUserError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Posts.AddVoteOnBehalfOfUserError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"postsVotesResponseAddVoteOnBehalfOfUser"` [401] `PostsVotesResponseAddVoteOnBehalfOfUser` · `"postsVotesResponseAddVoteOnBehalfOfUserOneOf"` [403] `PostsVotesResponseAddVoteOnBehalfOfUserOneOf` · `"postsVotesResponseAddVoteOnBehalfOfUserOneOfOfUserNotFoundErrorCodeOrPostNotFoundErrorCode"` [404] `PostsVotesResponseAddVoteOnBehalfOfUserOneOfOfUserNotFoundErrorCodeOrPostNotFoundErrorCode` · `"postsVotesResponseAddVoteOnBehalfOfUserOneOfOfUserNotFoundErrorCodeOrPostNotFoundErrorCode2"` [500] `PostsVotesResponseAddVoteOnBehalfOfUserOneOfOfUserNotFoundErrorCodeOrPostNotFoundErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Posts.AddVoteOnBehalfOfUserRequest` (2):
@@ -40,7 +40,7 @@ Accessor: `client.posts` · Source: `src/resources/posts.ts` · 8 operations · 
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `CreatePostResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Posts.CreatePostError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Posts.CreatePostError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"postsResponse"` [401] `PostsResponse` · `"postsResponse2"` [403] `PostsResponse` · `"userNotFoundErrorCode"` [404] `UserNotFoundErrorCode` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Posts.CreatePostRequest` (1):
@@ -66,7 +66,7 @@ Accessor: `client.posts` · Source: `src/resources/posts.ts` · 8 operations · 
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Posts.DeletePostError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Posts.DeletePostError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"postsResponse"` [401] `PostsResponse` · `"postsResponse2"` [403] `PostsResponse` · `"postsResponseUpdatePost"` [404] `PostsResponseUpdatePost` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Posts.DeletePostRequest` (1):
@@ -91,7 +91,7 @@ Accessor: `client.posts` · Source: `src/resources/posts.ts` · 8 operations · 
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `GetFilterPostResponseBodyFilterPosts`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Posts.FilterPostsError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Posts.FilterPostsError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"postsGetResponseFilterPostsOneOf"` [400] `PostsGetResponseFilterPostsOneOf` · `"postsGetResponseFilterPostsOneOfFilterPosts"` [403] `PostsGetResponseFilterPostsOneOfFilterPosts` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Posts.FilterPostsRequest` (4):
@@ -119,7 +119,7 @@ Accessor: `client.posts` · Source: `src/resources/posts.ts` · 8 operations · 
 - **Auth**: `bearerAuth` or anonymous — sent when it is configured, otherwise nothing
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `GetPostVotesResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Posts.GetPostVotesError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Posts.GetPostVotesError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"postsVotesResponse"` [403] `PostsVotesResponse` · `"postNotFoundErrorCode"` [404] `PostNotFoundErrorCode` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Posts.GetPostVotesRequest` (3):
@@ -145,7 +145,7 @@ Accessor: `client.posts` · Source: `src/resources/posts.ts` · 8 operations · 
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `GetPostBySlugResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Posts.PostBySlugError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Posts.PostBySlugError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"postsSlugResponse"` [403] `PostsSlugResponse` · `"postNotFoundErrorCode"` [404] `PostNotFoundErrorCode` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Posts.PostBySlugRequest` (1):
@@ -170,7 +170,7 @@ Accessor: `client.posts` · Source: `src/resources/posts.ts` · 8 operations · 
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Posts.RemoveVoteOnBehalfOfUserError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Posts.RemoveVoteOnBehalfOfUserError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"postsVotesResponseAddVoteOnBehalfOfUser"` [401] `PostsVotesResponseAddVoteOnBehalfOfUser` · `"postsVotesResponseAddVoteOnBehalfOfUserOneOf"` [403] `PostsVotesResponseAddVoteOnBehalfOfUserOneOf` · `"postsVotesResponseAddVoteOnBehalfOfUserOneOfOfUserNotFoundErrorCodeOrPostNotFoundErrorCode"` [404] `PostsVotesResponseAddVoteOnBehalfOfUserOneOfOfUserNotFoundErrorCodeOrPostNotFoundErrorCode` · `"postsVotesResponseAddVoteOnBehalfOfUserOneOfOfUserNotFoundErrorCodeOrPostNotFoundErrorCode2"` [500] `PostsVotesResponseAddVoteOnBehalfOfUserOneOfOfUserNotFoundErrorCodeOrPostNotFoundErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Posts.RemoveVoteOnBehalfOfUserRequest` (2):
@@ -195,7 +195,7 @@ Accessor: `client.posts` · Source: `src/resources/posts.ts` · 8 operations · 
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `UpdatePostResponseBody`
-- **Error**: `LogChimpError` with `kind: "api"`, an instance of `Posts.UpdatePostError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `LogchimpError` with `kind: "api"`, an instance of `Posts.UpdatePostError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"invalidAuthHeaderErrorCode"` [400] `InvalidAuthHeaderErrorCode` · `"postsResponse"` [401] `PostsResponse` · `"postsResponse2"` [403] `PostsResponse` · `"postsResponseUpdatePost"` [404] `PostsResponseUpdatePost` · `"internalServerErrorCode"` [500] `InternalServerErrorCode` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Posts.UpdatePostRequest` (1):

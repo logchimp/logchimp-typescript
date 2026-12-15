@@ -3,9 +3,13 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Update board request body */
 export type UpdateBoardRequestBody = {
-  boardId?: string;
+  /** Board unique identifier */
+  boardId: string;
+  /** Board name should not be more than 50 characters. */
   name?: string;
+  /** Board slug should be unique. */
   url?: string;
+  /** 6-digit hex color code. */
   color?: string;
   viewVoters?: boolean;
   display?: boolean;
@@ -15,7 +19,7 @@ export type UpdateBoardRequestBody = {
 
 export const updateBoardRequestBodySchema: Schema<UpdateBoardRequestBody> = s.object<UpdateBoardRequestBody>(
   {
-    boardId: s.optional(s.string()),
+    boardId: s.string(),
     name: s.optional(s.string()),
     url: s.optional(s.string()),
     color: s.optional(s.string()),
