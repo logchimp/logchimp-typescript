@@ -57,6 +57,10 @@
     "format:check": "oxfmt --check src"
   },
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/logchimp/logchimp-typescript.git"
+  },
   "devDependencies": {
     "@types/node": "^20.14.0",
     "oxfmt": "^0.61.0",
