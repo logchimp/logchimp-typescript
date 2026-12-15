@@ -48,13 +48,6 @@ export interface AuthSignupParams {
   password: string;
 }
 
-export interface SetupCreateParams {
-  email: string;
-  password: string;
-  name?: string;
-  siteTitle?: string;
-}
-
 export interface BoardListParams {
   created?: string;
   limit?: string;
@@ -101,27 +94,6 @@ export interface VoteRemoveParams {
   postId: string;
 }
 
-export interface AuthUser {
-  authToken?: string;
-  avatar?: string;
-  email?: string;
-  name?: string;
-  userId?: string;
-  username?: string;
-}
-
-export interface EmailSendVerificationResponse {
-  verify?: { success?: boolean };
-}
-
-export interface SetupCreateResponse {
-  user?: AuthUser;
-}
-
-export interface SetupRetrieveResponse {
-  is_setup?: boolean;
-}
-
 /* -------------------------------------------------------------------------------------------------
  * Promise compatibility
  * ----------------------------------------------------------------------------------------------- */
@@ -157,85 +129,12 @@ function withLegacyApi<T, E extends ApiError>(promise: ApiPromise<T, E>): Legacy
   return legacy;
 }
 
-type RawRequest = <T>(
-  path: string,
-  init: { method: string; body?: unknown },
-  options?: RequestOptions,
-) => LegacyPromise<T>;
-
-/** Builds the fetch-backed request used by the few endpoints APIMatic did not generate. */
-function createRawRequest(
-  fetchImpl: typeof fetch,
-  baseURL: string,
-  apiKey: string | undefined,
-): RawRequest {
-  return <T>(path: string, init: { method: string; body?: unknown }, options?: RequestOptions) => {
-    let pending: Promise<{ data: T; response: Response }> | undefined;
-    const run = () => {
-      pending ??= (async () => {
-        const headers = new Headers();
-        if (apiKey !== undefined) headers.set("Authorization", `Bearer ${apiKey}`);
-        if (init.body !== undefined) headers.set("Content-Type", "application/json");
-
-        const response = await fetchImpl(`${baseURL}${path}`, {
-          method: init.method,
-          headers,
-          ...(init.body !== undefined ? { body: JSON.stringify(init.body) } : {}),
-          ...(options?.signal !== undefined ? { signal: options.signal } : {}),
-        });
-
-        if (!response.ok) {
-          throw new Error(`Logchimp request failed with ${response.status}: ${await response.text()}`);
-        }
-        if (response.status === 204) return { data: undefined as T, response };
-
-        return { data: (await response.json()) as T, response };
-      })();
-      return pending;
-    };
-
-    const legacy = run().then((result) => result.data) as LegacyPromise<T>;
-    legacy.asResponse = () => run().then((result) => result.response);
-    legacy.withResponse = () => run();
-    return legacy;
-  };
-}
-
 /* -------------------------------------------------------------------------------------------------
  * Resource shims
  * ----------------------------------------------------------------------------------------------- */
 
-class LegacyEmail {
-  constructor(private readonly request: RawRequest) {}
-
-  sendVerification(options?: RequestOptions) {
-    return this.request<EmailSendVerificationResponse>("/auth/email/verify", { method: "POST" }, options);
-  }
-}
-
-class LegacySetup {
-  constructor(private readonly request: RawRequest) {}
-
-  create(body: SetupCreateParams, options?: RequestOptions) {
-    return this.request<SetupCreateResponse>("/auth/setup", { method: "POST", body }, options);
-  }
-
-  retrieve(options?: RequestOptions) {
-    return this.request<SetupRetrieveResponse>("/auth/setup", { method: "GET" }, options);
-  }
-}
-
 class LegacyAuth {
-  readonly email: LegacyEmail;
-  readonly setup: LegacySetup;
-
-  constructor(
-    private readonly client: LogchimpClient,
-    request: RawRequest,
-  ) {
-    this.email = new LegacyEmail(request);
-    this.setup = new LegacySetup(request);
-  }
+  constructor(private readonly client: LogchimpClient) {}
 
   login(body: AuthLoginParams, options?: RequestOptions) {
     return withLegacyApi(this.client.auth2.userSignin({ body }, options));
@@ -379,7 +278,6 @@ export class Logchimp {
     const hostWithPort = options.hostWithPort ?? readEnv("LOGCHIMP_HOST_WITH_PORT") ?? "localhost:8000";
     const baseURL =
       options.baseURL ?? readEnv("LOGCHIMP_BASE_URL") ?? `${protocol}://${hostWithPort}/api/v1`;
-    const fetchImpl = options.fetch ?? globalThis.fetch;
 
     this.apiKey = apiKey;
     this.protocol = protocol;
@@ -406,9 +304,7 @@ export class Logchimp {
       },
     });
 
-    const request = createRawRequest(fetchImpl, baseURL, apiKey);
-
-    this.auth = new LegacyAuth(this.#client, request);
+    this.auth = new LegacyAuth(this.#client);
     this.boards = new LegacyBoards(this.#client);
     this.posts = new LegacyPosts(this.#client);
     this.roadmaps = new LegacyRoadmaps(this.#client);
