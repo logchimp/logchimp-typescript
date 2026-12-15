@@ -32,14 +32,7 @@ import type {
   VoteAddParams,
   VoteRemoveParams,
 } from "./types.js";
-import {
-  APIError as LegacyAPIError,
-  APIConnectionError,
-  APIConnectionTimeoutError,
-} from "./error.js";
-
-export * from "./types.js";
-export * from "./error.js";
+import * as Errors from "./error.js";
 
 /* -------------------------------------------------------------------------------------------------
  * Promise compatibility
@@ -64,17 +57,17 @@ function toLegacyError(error: unknown): never {
         ? undefined
         : (error.payload.body as Record<string, unknown> | undefined);
 
-    throw LegacyAPIError.generate(error.status, payload, error.message, error.headers);
+    throw Errors.APIError.generate(error.status, payload, error.message, error.headers);
   }
 
   // Handle connection errors (no response received)
   if (error instanceof ConnectionError) {
-    throw new APIConnectionError({ message: error.message, cause: error.cause as Error | undefined });
+    throw new Errors.APIConnectionError({ message: error.message, cause: error.cause as Error | undefined });
   }
 
   // Handle timeout errors
   if (error instanceof TimeoutError) {
-    throw new APIConnectionTimeoutError({ message: error.message });
+    throw new Errors.APIConnectionTimeoutError({ message: error.message });
   }
 
   // Re-throw other errors as-is (e.g., ConfigurationError, EncodeError, etc.)
@@ -266,6 +259,20 @@ export class Logchimp {
   readonly fetchOptions: RequestInit | undefined;
   readonly logger: unknown;
   readonly logLevel: string | undefined;
+
+  static LogchimpError: typeof Errors.LogchimpError;
+  static APIError: typeof Errors.APIError;
+  static APIConnectionError: typeof Errors.APIConnectionError;
+  static APIConnectionTimeoutError: typeof Errors.APIConnectionTimeoutError;
+  static APIUserAbortError: typeof Errors.APIUserAbortError;
+  static NotFoundError: typeof Errors.NotFoundError;
+  static ConflictError: typeof Errors.ConflictError;
+  static RateLimitError: typeof Errors.RateLimitError;
+  static BadRequestError: typeof Errors.BadRequestError;
+  static AuthenticationError: typeof Errors.AuthenticationError;
+  static InternalServerError: typeof Errors.InternalServerError;
+  static PermissionDeniedError: typeof Errors.PermissionDeniedError;
+  static UnprocessableEntityError: typeof Errors.UnprocessableEntityError;
 
   readonly auth: LegacyAuth;
   readonly boards: LegacyBoards;
