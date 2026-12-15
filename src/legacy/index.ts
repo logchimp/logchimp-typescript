@@ -1,5 +1,5 @@
 /**
- * Backwards-compatible facade over the APIMatic-generated client.
+ * Backwards-compatible shim over the APIMatic-generated client.
  *
  * This file is hand-written and is NOT generated. It keeps the public surface that shipped in
  * `@logchimp/sdk@0.0.2` (the Stainless build) and forwards every call to the equivalent method on
@@ -14,85 +14,25 @@
  * `Response` object, so a response is reconstructed from the parsed value, status and headers.
  */
 
-import { LogchimpClient } from "./client.js";
-import type { ApiError } from "./core/api-error.js";
-import type { ApiPromise } from "./core/api-promise.js";
-import type { RequestOptions } from "./core/api-request.js";
+import { LogchimpClient } from "../client.js";
+import type { ApiError } from "../core/api-error.js";
+import type { ApiPromise } from "../core/api-promise.js";
+import type { RequestOptions } from "../core/api-request.js";
+import type {
+  AuthLoginParams,
+  LegacyClientOptions,
+  AuthSignupParams,
+  BoardListParams,
+  PostCreateParams,
+  PostDeleteParams,
+  PostListParams,
+  PostRetrieveBySlugParams,
+  RoadmapListParams,
+  VoteAddParams,
+  VoteRemoveParams,
+} from "./types.js";
 
-/* -------------------------------------------------------------------------------------------------
- * Legacy option and parameter types (kept structurally identical to v0.0.2)
- * ----------------------------------------------------------------------------------------------- */
-
-export interface LegacyClientOptions {
-  apiKey?: string | undefined;
-  protocol?: string | undefined;
-  hostWithPort?: string | undefined;
-  baseURL?: string | null | undefined;
-  timeout?: number | undefined;
-  fetchOptions?: RequestInit | undefined;
-  fetch?: typeof fetch | undefined;
-  maxRetries?: number | undefined;
-  defaultHeaders?: ConstructorParameters<typeof Headers>[0] | undefined;
-  defaultQuery?: Record<string, string | undefined> | undefined;
-  logLevel?: string | undefined;
-  logger?: unknown;
-}
-
-export interface AuthLoginParams {
-  email: string;
-  password: string;
-}
-
-export interface AuthSignupParams {
-  email: string;
-  password: string;
-}
-
-export interface BoardListParams {
-  created?: string;
-  limit?: string;
-  page?: string;
-}
-
-export interface PostCreateParams {
-  title: string;
-  boardId?: string;
-  contentMarkdown?: string;
-  roadmapId?: string;
-}
-
-export interface PostListParams {
-  created: string;
-  page: number;
-  boardId?: Array<string>;
-  limit?: number;
-  roadmapId?: string;
-  /** @deprecated */
-  userId?: string;
-}
-
-export interface PostDeleteParams {
-  id: string;
-}
-
-export interface PostRetrieveBySlugParams {
-  slug: string;
-  userId?: string;
-}
-
-export interface RoadmapListParams {
-  after?: string;
-  first?: number;
-  visibility?: Array<"public" | "private">;
-}
-
-export interface VoteAddParams {
-  postId: string;
-}
-
-export interface VoteRemoveParams {
-  postId: string;
-}
+export * from "./types.js";
 
 /* -------------------------------------------------------------------------------------------------
  * Promise compatibility
@@ -176,9 +116,7 @@ class LegacyPosts {
       ...(body.userId !== undefined ? { userId: body.userId } : {}),
     } as unknown as NonNullable<NonNullable<Parameters<LogchimpClient["posts"]["filterPosts"]>[0]>["body"]>;
 
-    return withLegacyApi(
-      this.client.posts.filterPosts({ created: body.created, body: filterBody }, options),
-    );
+    return withLegacyApi(this.client.posts.filterPosts({ created: body.created, body: filterBody }, options));
   }
 
   delete(body: PostDeleteParams, options?: RequestOptions) {
@@ -276,8 +214,7 @@ export class Logchimp {
     const apiKey = options.apiKey ?? readEnv("LOGCHIMP_API_KEY");
     const protocol = options.protocol ?? readEnv("LOGCHIMP_PROTOCOL") ?? "http";
     const hostWithPort = options.hostWithPort ?? readEnv("LOGCHIMP_HOST_WITH_PORT") ?? "localhost:8000";
-    const baseURL =
-      options.baseURL ?? readEnv("LOGCHIMP_BASE_URL") ?? `${protocol}://${hostWithPort}/api/v1`;
+    const baseURL = options.baseURL ?? readEnv("LOGCHIMP_BASE_URL") ?? `${protocol}://${hostWithPort}/api/v1`;
 
     this.apiKey = apiKey;
     this.protocol = protocol;
