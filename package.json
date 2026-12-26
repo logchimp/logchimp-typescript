@@ -1,6 +1,6 @@
 {
   "name": "logchimp",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "\"Meet a next-generation software turning feedback into a future roadmap. LogChimp makes every customer voice count.\"\n\nGetting started and learn more:\n* [Website](https://logchimp.app)\n* [Documentation](https://docs.logchimp.app)\n* [GitHub](https://github.com/logchimp/logchimp)\n",
   "type": "module",
   "exports": {
