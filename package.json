@@ -1,7 +1,6 @@
 {
-  "$schema": "https://json.schemastore.org/package.json",
-  "name": "@logchimp/sdk",
-  "version": "0.7.2-alpha.1",
+  "name": "logchimp",
+  "version": "0.11.0",
   "description": "\"Meet a next-generation software turning feedback into a future roadmap. LogChimp makes every customer voice count.\"\n\nGetting started and learn more:\n* [Website](https://logchimp.app)\n* [Documentation](https://docs.logchimp.app)\n* [GitHub](https://github.com/logchimp/logchimp)\n",
   "type": "module",
   "exports": {
