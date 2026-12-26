@@ -6,6 +6,7 @@ export type CommentItem = {
   body: string;
   isEdited: boolean;
   isInternal: boolean;
+  /** Mark the comment as spam. */
   isSpam: boolean;
   parentId: string | null;
   /**
